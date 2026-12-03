@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}{{ _('Complaints') }} - Quiz App{% endblock %}
+{% block content %}
+<div class="hero-section">
+    <h1 class="hero-title">{{ _('Complaints') }}</h1>
+    <p class="lead">{{ _('Review the complaints submitted for your quizzes.') }}</p>
+</div>
+
+<div class="d-flex gap-2 flex-wrap mb-4">
+    <a href="{{ url_for('admin.dashboard') }}" class="btn btn-secondary">&larr; {{ _('Back to Dashboard') }}</a>
+</div>
+
+{% if complaints %}
+    {% set reason_labels = {
+        'typo': _('Typo / spelling mistake'),
+        'own_language': _('I wrote it in my own language'),
+        'alternative_answer': _('Another answer should also be accepted'),
+        'other': _('Other')
+    } %}
+    {% for complaint in complaints %}
+    <div class="card mb-3">
+        <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <div>
+                <strong class="text-light">{{ complaint.quiz.title }}</strong>
+                {% if complaint.group %}<span class="badge bg-dark ms-2">{{ complaint.group.name }}</span>{% endif %}
+                <span class="badge bg-secondary ms-2">{{ complaint.user.username }}</span>
+            </div>
+            <div>
+                {% if complaint.status == 'pending' %}
+                    <span class="badge bg-warning text-dark">{{ _('Pending') }}</span>
+                {% elif complaint.status == 'accepted' %}
+                    <span class="badge bg-success">{{ _('Accepted') }}</span>
+                {% else %}
+                    <span class="badge bg-secondary">{{ _('Rejected') }}</span>
+                {% endif %}
+            </div>
+        </div>
+        <div class="card-body">
+            <p class="text-light mb-2"><strong>{{ _('Question') }}:</strong> {{ complaint.answer.question.question_text if complaint.answer else '-' }}</p>
+            <p class="text-secondary mb-2"><strong>{{ _('Given answer') }}:</strong> {{ complaint.answer.selected_answer if complaint.answer else '-' }}</p>
+            <p class="text-secondary mb-2">
+                <strong>{{ _('Reason') }}:</strong> {{ reason_labels.get(complaint.reason, complaint.reason) }}
+                {% if complaint.note %}<br><strong>{{ _('Explanation') }}:</strong> {{ complaint.note }}{% endif %}
+            </p>
+            {% if complaint.admin_comment %}
+                <p class="text-secondary mb-2"><strong>{{ _('Admin comment') }}:</strong> {{ complaint.admin_comment }}</p>
+            {% endif %}
+            {% if complaint.status == 'pending' %}
+            <form action="{{ url_for('admin.resolve_complaint', complaint_id=complaint.id) }}" method="POST" class="row g-2 align-items-end mt-2">
+                <div class="col-12 col-md-6">
+                    <label class="form-label small">{{ _('Admin comment') }}</label>
+                    <input type="text" name="admin_comment" class="form-control" placeholder="{{ _('Optional comment') }}">
+                </div>
+                <div class="col-12 col-md-6 d-flex gap-2">
+                    <button type="submit" name="action" value="accept" class="btn btn-success">{{ _('Accept & award points') }}</button>
+                    <button type="submit" name="action" value="reject" class="btn btn-danger">{{ _('Reject') }}</button>
+                </div>
+            </form>
+            {% endif %}
+        </div>
+    </div>
+    {% endfor %}
+{% else %}
+    <div class="card text-center py-5">
+        <div class="card-body">
+            <h5 class="text-light">{{ _('No complaints yet.') }}</h5>
+            <p class="text-secondary mb-0">{{ _('Complaints from your quizzes will appear here.') }}</p>
+        </div>
+    </div>
+{% endif %}
+{% endblock %}

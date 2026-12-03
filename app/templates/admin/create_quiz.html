@@ -7,7 +7,7 @@
 </div>
 
 <div class="row justify-content-center">
-    <div class="col-12 col-md-8 col-lg-6">
+    <div class="col-12 col-md-10 col-lg-8">
         <div class="card p-3 p-sm-4 mb-4">
             <div class="card-body">
                 <form method="POST">
@@ -20,22 +20,61 @@
                         {{ form.description.label(class='form-label') }}
                         {{ form.description(class='form-control', rows=3, placeholder=_('Enter quiz description')) }}
                     </div>
-                    <div class="mb-3 p-3 rounded bg-black bg-opacity-25 border border-secondary border-opacity-25">
-                        <h6 class="text-light mb-3 fw-bold">{{ _('Quiz Settings & Feedback') }}</h6>
+
+                    <div class="p-3 rounded bg-black bg-opacity-25 border border-secondary border-opacity-25 mb-3">
+                        <h6 class="text-light mb-3 fw-bold">{{ _('Participation & Timer') }}</h6>
+                        <div class="row g-3">
+                            <div class="col-12 col-md-4">
+                                {{ form.team_mode.label(class='form-label') }}
+                                {{ form.team_mode(class='form-select') }}
+                            </div>
+                            <div class="col-12 col-md-4">
+                                {{ form.team_size.label(class='form-label') }}
+                                {{ form.team_size(class='form-control', type='number', min='1', max='4') }}
+                                <small class="text-secondary">{{ _('Maximum 4 players. Used for team quizzes.') }}</small>
+                            </div>
+                            <div class="col-12 col-md-4">
+                                {{ form.time_limit_minutes.label(class='form-label') }}
+                                {{ form.time_limit_minutes(class='form-control', type='number', min='1', max='1440', placeholder='-') }}
+                                <small class="text-secondary">{{ _('Leave empty for no timer.') }}</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-3 rounded bg-black bg-opacity-25 border border-secondary border-opacity-25 mb-3">
+                        <h6 class="text-light mb-3 fw-bold">{{ _('Blocks & Questions') }}</h6>
+                        <div class="row g-3">
+                            <div class="col-12 col-md-4">
+                                {{ form.number_of_blocks.label(class='form-label') }}
+                                {{ form.number_of_blocks(class='form-control', type='number', min='0') }}
+                            </div>
+                            <div class="col-12 col-md-4">
+                                {{ form.questions_per_block.label(class='form-label') }}
+                                {{ form.questions_per_block(class='form-control', type='number', min='0') }}
+                            </div>
+                            <div class="col-12 col-md-4 d-flex align-items-end">
+                                <div class="form-check form-switch mb-2">
+                                    {{ form.allow_breaks(class="form-check-input") }}
+                                    <label class="form-check-label ms-2 text-light">{{ form.allow_breaks.label }}</label>
+                                </div>
+                            </div>
+                        </div>
+                        <small class="text-secondary d-block mt-2">{{ _('You can generate the blocks and editable questions after saving the quiz.') }}</small>
+                    </div>
+
+                    <div class="p-3 rounded bg-black bg-opacity-25 border border-secondary border-opacity-25 mb-3">
+                        <h6 class="text-light mb-3 fw-bold">{{ _('Feedback & End Screen Options') }}</h6>
                         <div class="form-check form-switch mb-2">
                             {{ form.instant_feedback(class="form-check-input") }}
                             <label class="form-check-label ms-2 text-light">{{ form.instant_feedback.label }}</label>
-                            <small class="text-secondary d-block">{{ _('Show immediate correct/incorrect feedback right after answering each question.') }}</small>
                         </div>
                         <div class="form-check form-switch mb-2">
                             {{ form.show_score_at_end(class="form-check-input") }}
                             <label class="form-check-label ms-2 text-light">{{ form.show_score_at_end.label }}</label>
-                            <small class="text-secondary d-block">{{ _('Display total earned points and percentage on the final quiz summary page.') }}</small>
                         </div>
                         <div class="form-check form-switch">
                             {{ form.show_correct_answers_at_end(class="form-check-input") }}
                             <label class="form-check-label ms-2 text-light">{{ form.show_correct_answers_at_end.label }}</label>
-                            <small class="text-secondary d-block">{{ _('Display correct answers and comparison on the final quiz summary page.') }}</small>
                         </div>
                     </div>
                     <div class="d-flex gap-2 flex-wrap">

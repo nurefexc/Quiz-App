@@ -1,13 +1,13 @@
 {% extends "base.html" %}
-{% block title %}{{ _('Create Event') }} - Quiz App{% endblock %}
+{% block title %}{{ (_('Edit Event') if event else _('Create Event')) }} - Quiz App{% endblock %}
 {% block content %}
 <div class="hero-section">
-    <h1 class="hero-title">{{ _('Create Event') }}</h1>
-    <p class="lead">{{ _('Schedule a new quiz event') }}</p>
+    <h1 class="hero-title">{{ _('Edit Event') if event else _('Create Event') }}</h1>
+    <p class="lead">{{ _('Schedule a new quiz event') if not event else _('Modify the event, its status and its quizzes') }}</p>
 </div>
 
 <div class="row justify-content-center">
-    <div class="col-12 col-md-8 col-lg-6">
+    <div class="col-12 col-md-10 col-lg-8">
         <div class="card p-3 p-sm-4 mb-4">
             <div class="card-body">
                 <form method="POST">
@@ -20,25 +20,89 @@
                         {{ form.description.label(class='form-label') }}
                         {{ form.description(class='form-control', rows=3, placeholder=_('Enter event description')) }}
                     </div>
-                    <div class="mb-3">
-                        {{ form.start_time.label(class='form-label') }}
-                        {{ form.start_time(class='form-control', type='datetime-local', required=True) }}
+                    <div class="row g-3">
+                        <div class="col-12 col-md-6 mb-3">
+                            {{ form.start_time.label(class='form-label') }}
+                            {{ form.start_time(class='form-control', type='datetime-local', required=True) }}
+                        </div>
+                        <div class="col-12 col-md-6 mb-3">
+                            {{ form.end_time.label(class='form-label') }}
+                            {{ form.end_time(class='form-control', type='datetime-local', required=True) }}
+                        </div>
                     </div>
+
                     <div class="mb-3">
-                        {{ form.end_time.label(class='form-label') }}
-                        {{ form.end_time(class='form-control', type='datetime-local', required=True) }}
+                        <label class="form-label" for="quizSearch">{{ form.quiz_ids.label }}</label>
+                        <input type="text" id="quizSearch" class="form-control mb-2" placeholder="{{ _('Search quizzes by title or date...') }}">
+                        <div class="p-2 rounded bg-black bg-opacity-25 border border-secondary border-opacity-25" style="max-height: 260px; overflow-y: auto;" id="quizList">
+                            {% for value, label in form.quiz_ids.choices %}
+                            <div class="form-check quiz-choice" data-search="{{ label|lower }}">
+                                <input class="form-check-input" type="checkbox" name="quiz_ids" value="{{ value }}" id="quiz_{{ value }}"
+                                       {% if form.quiz_ids.data and value in form.quiz_ids.data %}checked{% endif %}>
+                                <label class="form-check-label text-light" for="quiz_{{ value }}">{{ label }}</label>
+                            </div>
+                            {% endfor %}
+                        </div>
+                        <small class="text-secondary d-block mt-1">{{ _('Select one or more quizzes. The creation date is shown next to each quiz.') }}</small>
+                        {% for error in form.quiz_ids.errors %}
+                            <div class="text-danger small mt-1">{{ error }}</div>
+                        {% endfor %}
                     </div>
+
                     <div class="mb-4">
-                        {{ form.quiz_id.label(class='form-label') }}
-                        {{ form.quiz_id(class='form-select', required=True) }}
+                        <div class="form-check form-switch p-3 rounded bg-black bg-opacity-25 border border-secondary border-opacity-25">
+                            {{ form.is_active(class="form-check-input") }}
+                            <label class="form-check-label ms-2 text-light fw-medium">{{ form.is_active.label }}</label>
+                            <small class="text-secondary d-block mt-1">{{ _('Inactive events are hidden from players, but can still be edited.') }}</small>
+                        </div>
                     </div>
+
                     <div class="d-flex gap-2 flex-wrap">
                         {{ form.submit(class='btn btn-primary btn-lg flex-grow-1') }}
                         <a href="{{ url_for('admin.dashboard') }}" class="btn btn-secondary btn-lg">{{ _('Cancel') }}</a>
                     </div>
                 </form>
+                {% if event %}
+                <form action="{{ url_for('admin.delete_event', event_id=event.id) }}" method="POST" class="mt-3" onsubmit="return confirm('{{ _('Delete this event?') }}');">
+                    <button type="submit" class="btn btn-outline-danger w-100">{{ _('Delete Event') }}</button>
+                </form>
+                {% endif %}
             </div>
         </div>
     </div>
 </div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const search = document.getElementById('quizSearch');
+    const list = document.getElementById('quizList');
+    if (search && list) {
+        search.addEventListener('input', function() {
+            const term = search.value.trim().toLowerCase();
+            list.querySelectorAll('.quiz-choice').forEach(function(item) {
+                item.style.display = !term || item.dataset.search.includes(term) ? '' : 'none';
+            });
+        });
+    }
+
+    // Feedback point 2: jump to the next field after a four-digit year.
+    document.querySelectorAll('input[type="datetime-local"], input[data-auto-year]').forEach(function(input) {
+        input.addEventListener('input', function() {
+            const value = input.value || '';
+            const yearMatch = value.match(/^(\d{4})-/);
+            if (yearMatch && input.dataset.yearDone !== '1') {
+                input.dataset.yearDone = '1';
+                const form = input.form;
+                if (!form) return;
+                const fields = Array.from(form.querySelectorAll('input:not([type="hidden"]), select, textarea'));
+                const next = fields[fields.indexOf(input) + 1];
+                if (next) next.focus();
+            }
+            if (!/^\d{4}-/.test(input.value || '')) input.dataset.yearDone = '0';
+        });
+    });
+});
+</script>
 {% endblock %}

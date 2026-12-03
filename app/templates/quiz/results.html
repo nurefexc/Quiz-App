@@ -6,7 +6,7 @@
         <img src="{{ url_for('static', filename='icons/trophy.svg') }}" alt="Trophy" width="48" height="48">
     </div>
     <h1 class="hero-title mb-2">{{ _('Quiz Completed!') }}</h1>
-    <p class="lead text-secondary">{{ event.name }} &bull; {{ event.quiz.title }}</p>
+    <p class="lead text-secondary">{{ event.name }} &bull; {{ quiz.title }}</p>
 </div>
 
 <div class="row justify-content-center" id="results-container">
@@ -21,25 +21,27 @@
         <div id="results-content" style="display: none;">
             <!-- Score Overview Cards -->
             <div class="row g-3 mb-4">
-                <div class="col-12 col-md-4">
+                <div class="col-12 {% if quiz.team_mode == 'team' %}col-md-4{% else %}col-md-6{% endif %}">
                     <div class="card p-4 text-center h-100">
-                        <span class="text-secondary small fw-bold text-uppercase mb-1">{{ _('Team') }}</span>
+                        <span class="text-secondary small fw-bold text-uppercase mb-1">{{ _('Team') if quiz.team_mode == 'team' else _('Player') }}</span>
                         <h3 class="text-light fw-bold mb-0" id="res-team-name">-</h3>
                     </div>
                 </div>
-                <div class="col-12 col-md-4" id="score-card-col">
+                <div class="col-12 {% if quiz.team_mode == 'team' %}col-md-4{% else %}col-md-6{% endif %}" id="score-card-col">
                     <div class="card p-4 text-center h-100">
                         <span class="text-secondary small fw-bold text-uppercase mb-1">{{ _('Your Score') }}</span>
                         <h2 class="text-primary fw-bold mb-0" id="res-score">-</h2>
                         <small class="text-secondary mt-1" id="res-percentage">-</small>
                     </div>
                 </div>
+                {% if quiz.team_mode == 'team' %}
                 <div class="col-12 col-md-4">
                     <div class="card p-4 text-center h-100">
                         <span class="text-secondary small fw-bold text-uppercase mb-1">{{ _('Team Total Score') }}</span>
                         <h2 class="text-warning fw-bold mb-0" id="res-team-score">-</h2>
                     </div>
                 </div>
+                {% endif %}
             </div>
 
             <!-- Detailed Breakdown Accordion / List -->
@@ -64,20 +66,50 @@
         </div>
     </div>
 </div>
+
+<!-- Complaint modal (feedback point 10) -->
+<div id="complaint-modal" class="p-3 p-sm-4 rounded bg-dark border border-warning border-opacity-50 mb-4" style="display: none;">
+    <h5 class="text-light mb-3">{{ _('Submit a complaint') }}</h5>
+    <div class="mb-3">
+        <label class="form-label">{{ _('Reason') }}</label>
+        <select class="form-select" id="complaint-reason">
+            <option value="typo">{{ _('Typo / spelling mistake') }}</option>
+            <option value="own_language">{{ _('I wrote it in my own language') }}</option>
+            <option value="alternative_answer">{{ _('Another answer should also be accepted') }}</option>
+            <option value="other">{{ _('Other') }}</option>
+        </select>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">{{ _('Explanation') }}</label>
+        <textarea class="form-control" id="complaint-note" rows="2" placeholder="{{ _('Required for Other') }}"></textarea>
+    </div>
+    <div class="d-flex gap-2">
+        <button type="button" class="btn btn-warning" id="complaint-submit">{{ _('Submit Complaint') }}</button>
+        <button type="button" class="btn btn-secondary" id="complaint-cancel">{{ _('Cancel') }}</button>
+    </div>
+</div>
 {% endblock %}
 
 {% block scripts %}
 <script>
 document.addEventListener('DOMContentLoaded', function() {
     const eventId = parseInt("{{ event.id }}", 10);
-    fetch('/api/events/' + eventId + '/results')
+    const quizId = parseInt("{{ quiz.id }}", 10);
+    if (document.getElementById('quiz-title-display')) {
+        document.getElementById('quiz-title-display').textContent = "{{ quiz.title }}";
+    }
+
+    let complaintAnswerId = null;
+
+    fetch('/api/events/' + eventId + '/results?quiz_id=' + quizId)
         .then(res => res.json())
         .then(data => {
             document.getElementById('results-loading').style.display = 'none';
             document.getElementById('results-content').style.display = 'block';
 
             document.getElementById('res-team-name').textContent = data.team_name || '-';
-            document.getElementById('res-team-score').textContent = (data.team_score || 0) + ' pts';
+            const teamScoreEl = document.getElementById('res-team-score');
+            if (teamScoreEl) teamScoreEl.textContent = (data.team_score || 0) + ' pts';
 
             if (data.show_score) {
                 document.getElementById('res-score').textContent = data.user_points_earned + ' / ' + data.total_points_possible + ' pts';
@@ -94,7 +126,7 @@ document.addEventListener('DOMContentLoaded', function() {
             data.questions.forEach((q, idx) => {
                 const item = document.createElement('div');
                 item.className = 'p-3 rounded mb-3 bg-black bg-opacity-25 border border-secondary border-opacity-25';
-                
+
                 let statusBadge = '';
                 if (!q.user_answer) {
                     statusBadge = '<span class="badge bg-secondary">{{ _("Not Answered") }}</span>';
@@ -140,14 +172,81 @@ document.addEventListener('DOMContentLoaded', function() {
                     }
                 }
 
+                if (q.complaint_status) {
+                    const complaintLabel = q.complaint_status === 'accepted'
+                        ? '{{ _("Complaint accepted") }}'
+                        : (q.complaint_status === 'rejected' ? '{{ _("Complaint rejected") }}' : '{{ _("Complaint pending") }}');
+                    const complaintClass = q.complaint_status === 'accepted' ? 'bg-success'
+                        : (q.complaint_status === 'rejected' ? 'bg-secondary' : 'bg-warning text-dark');
+                    html += `<div class="mt-2"><span class="badge ${complaintClass}">${escapeHtml(complaintLabel)}</span></div>`;
+                } else if (q.complaint_allowed && q.answer_id) {
+                    html += `
+                        <div class="mt-2">
+                            <button type="button" class="btn btn-sm btn-outline-warning complaint-btn" data-answer-id="${q.answer_id}">
+                                {{ _("Complaint") }}
+                            </button>
+                        </div>
+                    `;
+                }
+
                 item.innerHTML = html;
                 container.appendChild(item);
+            });
+
+            container.querySelectorAll('.complaint-btn').forEach(function(btn) {
+                btn.addEventListener('click', function() {
+                    openComplaintModal(parseInt(btn.dataset.answerId, 10));
+                });
             });
         })
         .catch(err => {
             console.error('Error fetching quiz results:', err);
             document.getElementById('results-loading').innerHTML = '<p class="text-danger">{{ _("Error loading results. Please try again.") }}</p>';
         });
+
+    const submitBtn = document.getElementById('complaint-submit');
+    const cancelBtn = document.getElementById('complaint-cancel');
+    if (cancelBtn) cancelBtn.addEventListener('click', closeComplaintModal);
+    if (submitBtn) {
+        submitBtn.addEventListener('click', function() {
+            if (!complaintAnswerId) return;
+            const reasonEl = document.getElementById('complaint-reason');
+            const noteEl = document.getElementById('complaint-note');
+            submitBtn.disabled = true;
+            fetch('/api/answers/' + complaintAnswerId + '/complaint', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ reason: reasonEl.value, note: noteEl.value })
+            })
+            .then(res => res.json().then(body => {
+                if (!res.ok) throw new Error(body.error || 'Failed');
+                return body;
+            }))
+            .then(() => {
+                closeComplaintModal();
+                alert("{{ _('Complaint submitted') }}");
+            })
+            .catch(err => alert(err.message))
+            .finally(() => { submitBtn.disabled = false; });
+        });
+    }
+
+    function openComplaintModal(answerId) {
+        complaintAnswerId = answerId;
+        const modal = document.getElementById('complaint-modal');
+        const note = document.getElementById('complaint-note');
+        if (note) note.value = '';
+        if (modal) {
+            modal.style.display = 'block';
+            modal.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+    }
+
+    function closeComplaintModal() {
+        const modal = document.getElementById('complaint-modal');
+        if (modal) modal.style.display = 'none';
+        complaintAnswerId = null;
+    }
 
     function escapeHtml(str) {
         if (!str) return '';

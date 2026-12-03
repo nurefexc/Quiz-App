@@ -5,10 +5,16 @@ A multi-language quiz website with admin interface, built with Flask.
 ## Features
 
 - **Multi-language support**: English and Hungarian (easily extensible for more languages)
-- **Admin interface**: Create and manage quizzes, events, and teams
-- **Team management**: Users can join teams with configurable maximum sizes
-- **Quiz system**: Multiple choice questions with scoring
-- **Event management**: Schedule quiz events with start/end times
+- **Admin interface**: Create and manage quizzes, events, teams and complaints
+- **Multiple admins**: The first (super) administrator can create further administrators
+- **Multi-quiz events**: Assign one or more quizzes to an event, with searchable multi-select and creation dates
+- **Editable events**: Edit inactive events, change their status and delete them
+- **Flexible participation**: Individual quizzes and team quizzes with a maximum of 4 players
+- **Blocks & generation**: Configure the number of blocks and questions per block, generate editable questions, and add optional breaks between blocks
+- **Quiz timer**: Optional countdown displayed in the top-right corner; answers are saved automatically when time runs out
+- **Collaborative teams**: All team members join the same session and can pass the writing rights around
+- **Continuous saving**: Answers are saved while typing/selecting, with no separate submit step
+- **Complaints**: Players can contest free-text answers (typo, own language, alternative answer, other); complaints are routed to the quiz owner
 - **Docker support**: Easy deployment with Docker Compose
 
 ## Project Structure
@@ -126,19 +132,23 @@ FlaskProject/
 
 1. Log in with admin credentials
 2. Go to the **Admin** dashboard
-3. **Create a Quiz**: Add title and description
-4. **Add Questions**: Add multiple choice questions with options and correct answers
-5. **Create an Event**: Schedule a quiz event with start/end times
-6. **Create Teams**: Set up teams with maximum member limits
-7. **Activate Event**: Toggle the event status to active when ready
+3. **Create a Quiz**: Set the title, participation mode (individual/team), team size (max 4), optional timer, and block/question generation values
+4. **Generate Blocks & Questions**: Use **Generate** on the quiz editor, then edit the generated free-text questions
+5. **Add Questions**: Add multiple choice, multi-select or free-text questions with points and correct answers
+6. **Create an Event**: Schedule a quiz event, pick one or more quizzes (searchable), and set its status
+7. **Edit Events**: Inactive events remain editable; their status can be toggled and they can be deleted from the dashboard
+8. **Manage Complaints**: Complaints for your quizzes appear on the dashboard and the Complaints page
+9. **Manage Administrators**: The first administrator can create or revoke other administrators
 
 ### For Regular Users
 
 1. Register an account
 2. Browse active events on the home page
-3. Join a team for an event
+3. Register for an individual quiz, or create/join a team for a team quiz (max 4 players)
 4. Start the quiz when the event is active
-5. Answer questions and earn points for your team
+5. Answers save automatically while you type or select; the timer completes the quiz when time runs out
+6. Team members share the same session and can pass the writing rights
+7. After completion, review your results and submit a complaint for a free-text answer if needed
 
 ## Adding New Languages
 
@@ -161,12 +171,23 @@ FlaskProject/
 
 ## Database Models
 
-- **User**: User accounts with admin flag
-- **Quiz**: Quiz containers with title and description
-- **Question**: Multiple choice questions with options
-- **Event**: Scheduled quiz events with timeframes
-- **Team**: Teams with member limits and scores
-- **Answer**: User answers with scoring
+- **User**: User accounts with admin/superadmin flags and team membership
+- **Quiz**: Quiz settings (participation mode, team size, timer, blocks) and ownership
+- **QuestionGroup**: Blocks/pages of questions with optional break and backtracking settings
+- **Question**: Multiple choice, multi-select or free-text questions with options and points
+- **Event**: Scheduled events linked to one or more quizzes
+- **Team**: Teams with member limits (max 4) and scores
+- **QuizSession**: Shared team session with the active writer and timer
+- **QuizAttempt**: Per-user progress and completion state for a quiz
+- **Answer**: Continuously saved answers with grading and review state
+- **Complaint**: Player complaints about free-text answers, routed to the quiz owner
+- **EventRegistration**: Registration of a user for an event quiz
+
+## Database Upgrades
+
+The application uses a lightweight schema upgrader (`_ensure_schema()` in
+`app/__init__.py`) at startup. It adds new columns to existing SQLite/PostgreSQL
+databases without dropping data. New tables are created by `db.create_all()`.
 
 ## Configuration
 

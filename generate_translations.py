@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-import re
+from babel.messages.pofile import read_po, write_po
 
 hu_translations = {
     "Register Team": "Csapat regisztrálása",
@@ -98,33 +98,130 @@ hu_translations = {
     "Ready to Test Your Skills?": "Készen állsz tesztelni a tudásodat?",
     "Assemble your team, challenge other players, and climb to the top of the leaderboard.": "Állítsd össze a csapatodat, hívd ki a többi játékost, és juss fel a ranglista tetejére.",
     "Browse All Events": "Összes esemény böngészése",
-    "Sign Up Now": "Regisztrálj most"
+    "Sign Up Now": "Regisztrálj most",
+    # Multi-quiz events, blocks, teams, timers and complaints (feedback 1.0)
+    "Only the first administrator can manage administrators": "Csak az első adminisztrátor kezelheti az adminisztrátorokat",
+    "You can only edit quizzes that you created": "Csak az általad létrehozott kvízeket szerkesztheted",
+    "Set the number of blocks and questions per block first": "Először állítsd be a blokkok számát és a blokkonkénti kérdések számát",
+    "Block %(number)s": "%(number)s. blokk",
+    "Blocks and questions generated. You can edit them below.": "A blokkok és kérdések generálva. Az alábbiakban szerkesztheted őket.",
+    "Username or email is already in use": "A felhasználónév vagy e-mail cím már használatban van",
+    "This administrator cannot be removed": "Ez az adminisztrátor nem távolítható el",
+    "Administrator rights removed": "Az adminisztrátori jogosultságok eltávolítva",
+    "You can only handle complaints for your own quizzes": "Csak a saját kvízeidhez érkező reklamációkat kezelheted",
+    "Complaint accepted and points awarded": "A reklamáció elfogadva, a pontok jóváírva",
+    "Quiz not found for this event": "A kvíz nem található ehhez az eseményhez",
+    "Your team is bigger than the allowed team size": "A csapatod nagyobb a megengedett csapatméretnél",
+    "Only the member with writing rights can answer": "Csak az írásjoggal rendelkező tag válaszolhat",
+    "Time is up": "Lejárt az idő",
+    "You cannot submit a complaint for this answer": "Ehhez a válaszhoz nem nyújthatsz be reklamációt",
+    "Invalid complaint reason": "Érvénytelen reklamációs indok",
+    "Please explain your complaint": "Kérjük, fejtsd ki a reklamációdat",
+    "Only the member with writing rights can navigate": "Csak az írásjoggal rendelkező tag navigálhat",
+    "Only the writer or the captain can pass writing rights": "Csak az író vagy a kapitány adhatja át az írásjogot",
+    "Your team has more members than allowed for this quiz": "A csapatodnak több tagja van, mint amennyi ehhez a kvízhez engedélyezett",
+    "This quiz is played individually, no team is needed": "Ez a kvíz egyénileg játszható, nem szükséges csapat",
+    "You have already completed this quiz, you cannot start again in a new team": "Már kitöltötted ezt a kvízt, új csapatban nem kezdheted újra",
+    "You have already completed this quiz, you cannot join a new team": "Már kitöltötted ezt a kvízt, nem csatlakozhatsz új csapathoz",
+    "Your team is bigger than the allowed team size for this quiz": "A csapatod nagyobb a kvízhez engedélyezett csapatméretnél",
+    "Players see a break screen after this block instead of jumping straight to the next one.": "A játékosok pihenőképernyőt látnak e blokk után ahelyett, hogy egyből a következőre ugranának.",
+    "Default is 1 point.": "Az alapértelmezett érték 1 pont.",
+    "Manage Administrators": "Adminisztrátorok kezelése",
+    "The first administrator can create further administrators.": "Az első adminisztrátor további adminisztrátorokat hozhat létre.",
+    "Create Administrator": "Adminisztrátor létrehozása",
+    "Administrators": "Adminisztrátorok",
+    "First administrator": "Első adminisztrátor",
+    "Administrator": "Adminisztrátor",
+    "Review the complaints submitted for your quizzes.": "Tekintsd át a kvízeidhez benyújtott reklamációkat.",
+    "Accepted": "Elfogadva",
+    "Rejected": "Elutasítva",
+    "Reason": "Indok",
+    "Explanation": "Magyarázat",
+    "Admin comment": "Admin megjegyzés",
+    "Accept & award points": "Elfogadás és pontok jóváírása",
+    "No complaints yet.": "Még nincsenek reklamációk.",
+    "Complaints from your quizzes will appear here.": "A kvízeidhez érkező reklamációk itt jelennek meg.",
+    "Modify the event, its status and its quizzes": "Az esemény, állapota és kvízei módosítása",
+    "Search quizzes by title or date...": "Kvízek keresése cím vagy dátum alapján...",
+    "Select one or more quizzes. The creation date is shown next to each quiz.": "Válassz egy vagy több kvízt. Minden kvíz mellett látható a létrehozás dátuma.",
+    "Inactive events are hidden from players, but can still be edited.": "Az inaktív események rejtve vannak a játékosok elől, de továbbra is szerkeszthetők.",
+    "Participation & Timer": "Részvétel és időzítő",
+    "Maximum 4 players. Used for team quizzes.": "Legfeljebb 4 játékos. Csapatos kvízeknél használatos.",
+    "Leave empty for no timer.": "Hagyd üresen, ha nincs időzítő.",
+    "You can generate the blocks and editable questions after saving the quiz.": "A kvíz mentése után generálhatod a blokkokat és a szerkeszthető kérdéseket.",
+    "A team can have at most 4 players.": "Egy csapatnak legfeljebb 4 játékosa lehet.",
+    "Individual": "Egyéni",
+    "Open complaints": "Nyitott reklamációk",
+    "Maximum 4 players.": "Legfeljebb 4 játékos.",
+    "Blocks": "Blokkok",
+    "Add Block": "Blokk hozzáadása",
+    "Break after": "Pihenő utána",
+    "The generator adds the missing blocks and blank, editable questions. Existing content is kept.": "A generátor hozzáadja a hiányzó blokkokat és üres, szerkeszthető kérdéseket. A meglévő tartalom megmarad.",
+    "Generate": "Generálás",
+    "max %(size)s players": "legfeljebb %(size)s játékos",
+    "The quiz allows at most %(size)s players per team.": "A kvíz csapatonként legfeljebb %(size)s játékost engedélyez.",
+    "max": "max",
+    "Your team is too large for this quiz (max %(size)s).": "A csapatod túl nagy ehhez a kvízhez (max %(size)s).",
+    "Register for any quiz below. Team quizzes need a team; individual quizzes can be started alone.": "Jelentkezz a lenti kvízek bármelyikére. A csapatos kvízekhez csapat kell; az egyéni kvízek egyedül is indíthatók.",
+    "Register individually": "Egyéni jelentkezés",
+    "When a team starts the quiz, every member joins the same session and the writing rights can be passed around.": "Amikor egy csapat elindítja a kvízt, minden tag ugyanabba a munkamenetbe lép, és az írásjog átadható.",
+    "Individual quiz": "Egyéni kvíz",
+    "Time left": "Hátralévő idő",
+    "Writing rights": "Írásjog",
+    "Pass writing rights": "Írásjog átadása",
+    "Another team member is writing right now. You can follow the quiz live, and the writer can pass the writing rights to you.": "Jelenleg egy másik csapattag ír. A kvízt élőben követheted, és az író átadhatja neked az írásjogot.",
+    "Break": "Pihenő",
+    "Take a short break. The next block starts only when you are ready.": "Tarts egy rövid pihenőt. A következő blokk csak akkor indul, amikor készen állsz.",
+    "Continue to next block": "Tovább a következő blokkra",
+    "Submit a complaint": "Reklamáció benyújtása",
+    "Typo / spelling mistake": "Elgépelés / helyesírási hiba",
+    "I wrote it in my own language": "A saját nyelvemen írtam be",
+    "Another answer should also be accepted": "Egy másik választ is el kellene fogadni",
+    "Other": "Egyéb",
+    "Required for Other": "Egyéb esetén kötelező",
+    "Block": "Blokk",
+    "Saved": "Mentve",
+    "Time is up! Your answers have been saved.": "Lejárt az idő! A válaszaid mentésre kerültek.",
+    "Complaint submitted": "Reklamáció benyújtva",
+    "Could not submit complaint": "A reklamáció benyújtása nem sikerült",
+    "Read only": "Csak olvasható",
+    "e.g. Block A / Section 1": "pl. A blokk / 1. szakasz",
+    "Optional block instructions or description": "Opcionális blokk-utasítások vagy leírás",
+    "Complaint accepted": "Reklamáció elfogadva",
+    "Complaint rejected": "Reklamáció elutasítva",
+    "Complaint pending": "Reklamáció függőben",
+    "Question does not belong to this quiz": "A kérdés nem ehhez a kvízhez tartozik",
+    "Invalid quiz": "Érvénytelen kvíz",
+    "Player": "Játékos",
+    "Delete Event": "Esemény törlése"
 }
 
-def update_po_file(filepath):
-    with open(filepath, 'r', encoding='utf-8') as f:
-        content = f.read()
+def update_po_file(filepath, translations=None):
+    """Update a PO catalog.
 
-    entries = re.split(r'\n(?=msgid )', content)
-    new_entries = []
-    
-    for entry in entries:
-        msgid_match = re.search(r'msgid "(.*?)"(?:\n"(.*?)")*', entry)
-        if msgid_match:
-            full_msgid = ""
-            for line in re.findall(r'msgid "(.*?)"|"(.*?)"', entry):
-                full_msgid += line[0] or line[1]
-                
-            if full_msgid in hu_translations:
-                trans = hu_translations[full_msgid]
-                # Replace msgstr "" or msgstr "..."
-                entry = re.sub(r'msgstr "(?:.*?)"(?:\n"(?:.*?)")*', f'msgstr "{trans}"', entry, count=1)
-                
-        new_entries.append(entry)
+    When ``translations`` is given, matching Hungarian entries are replaced.
+    Without it, the English catalog is completed by using the source string as
+    the translation (English is the source language).
+    """
+    with open(filepath, 'rb') as f:
+        catalog = read_po(f)
 
-    with open(filepath, 'w', encoding='utf-8') as f:
-        f.write('\n'.join(new_entries))
+    for message in catalog:
+        if not message.id:
+            continue
+        if translations is not None:
+            if message.id in translations:
+                message.string = translations[message.id]
+                message.flags.discard('fuzzy')
+        else:
+            message.string = message.id
+            message.flags.discard('fuzzy')
+
+    with open(filepath, 'wb') as f:
+        write_po(f, catalog, width=120)
     print(f"Updated {filepath}")
 
+
 if __name__ == '__main__':
-    update_po_file('app/translations/hu/LC_MESSAGES/messages.po')
+    update_po_file('app/translations/hu/LC_MESSAGES/messages.po', hu_translations)
+    update_po_file('app/translations/en/LC_MESSAGES/messages.po')

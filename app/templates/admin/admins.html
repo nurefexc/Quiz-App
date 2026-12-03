@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}{{ _('Manage Administrators') }} - Quiz App{% endblock %}
+{% block content %}
+<div class="hero-section">
+    <h1 class="hero-title">{{ _('Manage Administrators') }}</h1>
+    <p class="lead">{{ _('The first administrator can create further administrators.') }}</p>
+</div>
+
+<div class="row g-4">
+    <div class="col-12 col-lg-5">
+        <div class="card p-3 p-sm-4">
+            <h5 class="text-light mb-3">{{ _('Create Administrator') }}</h5>
+            <form method="POST">
+                {{ form.hidden_tag() }}
+                <div class="mb-3">
+                    {{ form.username.label(class='form-label') }}
+                    {{ form.username(class='form-control', required=True) }}
+                </div>
+                <div class="mb-3">
+                    {{ form.email.label(class='form-label') }}
+                    {{ form.email(class='form-control', type='email', required=True) }}
+                </div>
+                <div class="mb-3">
+                    {{ form.password.label(class='form-label') }}
+                    {{ form.password(class='form-control', required=True) }}
+                </div>
+                <div class="mb-4">
+                    {{ form.password2.label(class='form-label') }}
+                    {{ form.password2(class='form-control', required=True) }}
+                </div>
+                {{ form.submit(class='btn btn-primary w-100') }}
+            </form>
+        </div>
+    </div>
+    <div class="col-12 col-lg-7">
+        <div class="card">
+            <div class="card-header"><h5 class="mb-0 text-light">{{ _('Administrators') }}</h5></div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>{{ _('Username') }}</th>
+                                <th>{{ _('Email') }}</th>
+                                <th>{{ _('Role') }}</th>
+                                <th class="text-end">{{ _('Actions') }}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for admin in admins %}
+                            <tr>
+                                <td class="text-light">{{ admin.username }}</td>
+                                <td class="text-secondary">{{ admin.email }}</td>
+                                <td>
+                                    {% if admin.can_manage_admins %}
+                                        <span class="badge bg-warning text-dark">{{ _('First administrator') }}</span>
+                                    {% else %}
+                                        <span class="badge bg-primary">{{ _('Administrator') }}</span>
+                                    {% endif %}
+                                </td>
+                                <td class="text-end">
+                                    {% if not admin.can_manage_admins and admin.id != current_user.id %}
+                                    <form action="{{ url_for('admin.revoke_admin', user_id=admin.id) }}" method="POST" class="d-inline">
+                                        <button type="submit" class="btn btn-sm btn-danger">{{ _('Remove admin') }}</button>
+                                    </form>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -18,7 +18,8 @@
                     </div>
                     <div class="mb-3">
                         {{ form.max_size.label(class='form-label') }}
-                        {{ form.max_size(class='form-control', type='number', min='1', required=True) }}
+                        {{ form.max_size(class='form-control', type='number', min='1', max='4', required=True) }}
+                        <small class="text-secondary">{{ _('A team can have at most 4 players.') }}</small>
                     </div>
                     <div class="mb-4">
                         {{ form.event_id.label(class='form-label') }}

@@ -1,8 +1,8 @@
 {% extends "base.html" %}
-{% block title %}{{ _('Add Question Group') }} - Quiz App{% endblock %}
+{% block title %}{{ _('Add Question Block') }} - Quiz App{% endblock %}
 {% block content %}
 <div class="hero-section">
-    <h1 class="hero-title">{{ _('Add Question Group') }}</h1>
+    <h1 class="hero-title">{{ _('Add Question Block') }}</h1>
     <p class="lead">{{ quiz.title }}</p>
 </div>
 
@@ -15,7 +15,7 @@
                     
                     <div class="mb-3">
                         <label class="form-label">{{ form.name.label }}</label>
-                        {{ form.name(class="form-control", placeholder=_('e.g. Group A / Section 1')) }}
+                        {{ form.name(class="form-control", placeholder=_('e.g. Block A / Section 1')) }}
                         {% if form.name.errors %}
                             <div class="text-danger small mt-1">{{ form.name.errors[0] }}</div>
                         {% endif %}
@@ -23,17 +23,22 @@
 
                     <div class="mb-3">
                         <label class="form-label">{{ form.description.label }}</label>
-                        {{ form.description(class="form-control", rows=3, placeholder=_('Optional group instructions or description')) }}
+                        {{ form.description(class="form-control", rows=3, placeholder=_('Optional block instructions or description')) }}
                         {% if form.description.errors %}
                             <div class="text-danger small mt-1">{{ form.description.errors[0] }}</div>
                         {% endif %}
                     </div>
 
-                    <div class="mb-4">
+                    <div class="mb-4 d-grid gap-2">
                         <div class="form-check form-switch p-3 rounded bg-black bg-opacity-25 border border-secondary border-opacity-25">
                             {{ form.allow_backtrack(class="form-check-input") }}
                             <label class="form-check-label ms-2 text-light fw-medium">{{ form.allow_backtrack.label }}</label>
-                            <small class="text-secondary d-block mt-1">{{ _('If enabled, users can go back to this group from subsequent groups.') }}</small>
+                            <small class="text-secondary d-block mt-1">{{ _('If enabled, users can go back to this block from subsequent blocks.') }}</small>
+                        </div>
+                        <div class="form-check form-switch p-3 rounded bg-black bg-opacity-25 border border-secondary border-opacity-25">
+                            {{ form.break_after(class="form-check-input") }}
+                            <label class="form-check-label ms-2 text-light fw-medium">{{ form.break_after.label }}</label>
+                            <small class="text-secondary d-block mt-1">{{ _('Players see a break screen after this block instead of jumping straight to the next one.') }}</small>
                         </div>
                     </div>
 

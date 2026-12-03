@@ -1,7 +1,9 @@
 {% extends "base.html" %}
 
+{% block title %}{{ _('Register a Team') }} - Quiz App{% endblock %}
+
 {% block content %}
-<div class="card" style="max-width: 500px; margin: 0 auto;">
+<div class="card" style="max-width: 560px; margin: 0 auto;">
     <div class="card-header">
         <h2 style="font-size: 1.25rem; margin: 0; display: flex; align-items: center; gap: 0.5rem;">
             <img src="{{ url_for('static', filename='icons/crown.svg') }}" class="icon" alt="" style="color: var(--primary);">
@@ -9,26 +11,32 @@
         </h2>
     </div>
     <div class="card-body">
-        <p style="color: var(--text-secondary); margin-bottom: 1.25rem;">
+        <p style="color: var(--text-secondary); margin-bottom: 0.5rem;">
             {{ _('Event') }}: <strong>{{ event.name }}</strong>
+        </p>
+        <p style="color: var(--text-secondary); margin-bottom: 0.5rem;">
+            {{ _('Quiz') }}: <strong>{{ quiz.title }}</strong>
+            <span class="badge bg-primary ms-1">{{ _('max %(size)s players', size=quiz.team_size) }}</span>
         </p>
         <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1.25rem;">
             {{ _('As the team creator, you will become the Team Captain. Only you will be able to invite other players using a unique invite link.') }}
         </p>
         <form method="POST">
             {{ form.hidden_tag() }}
-            <div class="form-group">
+            <input type="hidden" name="quiz_id" value="{{ quiz.id }}">
+            <div class="form-group mb-3">
                 {{ form.name.label(class="form-label") }}
                 {{ form.name(class="form-control", placeholder=_('e.g. Brainiacs')) }}
                 {% for error in form.name.errors %}
-                    <span class="text-danger" style="font-size: 0.85rem; color: #ef4444;">{{ error }}</span>
+                    <span class="text-danger" style="font-size: 0.85rem;">{{ error }}</span>
                 {% endfor %}
             </div>
-            <div class="form-group">
+            <div class="form-group mb-3">
                 {{ form.max_size.label(class="form-label") }}
-                {{ form.max_size(class="form-control", type="number", min="1", max="20") }}
+                {{ form.max_size(class="form-control", type="number", min="1", max=quiz.team_size) }}
+                <small class="text-secondary">{{ _('The quiz allows at most %(size)s players per team.', size=quiz.team_size) }}</small>
                 {% for error in form.max_size.errors %}
-                    <span class="text-danger" style="font-size: 0.85rem; color: #ef4444;">{{ error }}</span>
+                    <span class="text-danger" style="font-size: 0.85rem;">{{ error }}</span>
                 {% endfor %}
             </div>
             <div style="display: flex; gap: 0.75rem; margin-top: 1.5rem;">

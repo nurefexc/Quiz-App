@@ -55,17 +55,10 @@
                         <small class="text-secondary d-block mt-1">{{ _('For free-text questions, enter all acceptable answers (one per line)') }}</small>
                     </div>
                     
-                    <div class="mb-3" id="review-section" style="display: none;">
-                        <div class="form-check">
-                            {{ form.requires_review(class='form-check-input', id='requires_review') }}
-                            {{ form.requires_review.label(class='form-check-label', for='requires_review') }}
-                        </div>
-                        <small class="text-secondary d-block mt-1">{{ _('Enable manual review for free-text answers') }}</small>
-                    </div>
-                    
                     <div class="mb-4">
                         {{ form.points.label(class='form-label') }}
-                        {{ form.points(class='form-control', type='number', min='1') }}
+                        {{ form.points(class='form-control', type='number', min='0') }}
+                        <small class="text-secondary d-block mt-1">{{ _('Default is 1 point.') }}</small>
                     </div>
                     
                     <div class="d-flex gap-2 flex-wrap">
@@ -86,20 +79,17 @@ document.addEventListener('DOMContentLoaded', function() {
     const optionsSection = document.getElementById('options-section');
     const singleAnswerSection = document.getElementById('correct-answer-single-section');
     const correctAnswersSection = document.getElementById('correct-answers-section');
-    const reviewSection = document.getElementById('review-section');
 
     function updateVisibility() {
-        const type = questionTypeSelect ? questionTypeSelect.value : 'multiple_choice';
+        const type = questionTypeSelect ? questionTypeSelect.value : 'free_text';
         if (type === 'free_text') {
             if (optionsSection) optionsSection.style.display = 'none';
             if (singleAnswerSection) singleAnswerSection.style.display = 'none';
             if (correctAnswersSection) correctAnswersSection.style.display = 'block';
-            if (reviewSection) reviewSection.style.display = 'block';
         } else {
             if (optionsSection) optionsSection.style.display = 'block';
             if (singleAnswerSection) singleAnswerSection.style.display = 'block';
             if (correctAnswersSection) correctAnswersSection.style.display = 'none';
-            if (reviewSection) reviewSection.style.display = 'none';
         }
     }
 

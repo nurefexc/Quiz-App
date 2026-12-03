@@ -20,7 +20,8 @@ def load_demo_data():
         admin = User(
             username='admin',
             email='admin@quiz.local',
-            is_admin=True
+            is_admin=True,
+            is_superadmin=True
         )
         admin.set_password('admin123')
         db.session.add(admin)
@@ -44,7 +45,12 @@ def load_demo_data():
             description='Test your general knowledge with grouped questions and instant feedback!',
             instant_feedback=True,
             show_score_at_end=True,
-            show_correct_answers_at_end=True
+            show_correct_answers_at_end=True,
+            team_mode='team',
+            team_size=4,
+            time_limit_minutes=30,
+            allow_breaks=True,
+            owner_id=admin.id
         )
         db.session.add(quiz1)
         db.session.flush()
@@ -55,6 +61,7 @@ def load_demo_data():
             name='Group A - Science & Nature',
             description='Answer the following science questions before moving to Group B.',
             allow_backtrack=True,
+            break_after=True,
             order=0
         )
         group_b = QuestionGroup(
@@ -149,7 +156,7 @@ def load_demo_data():
         # Teams for Active Event
         team1 = Team(
             name='Brainiacs',
-            max_size=5,
+            max_size=4,
             event_id=active_event.id,
             captain_id=users[0].id,  # user1
             score=35
@@ -177,7 +184,10 @@ def load_demo_data():
             description='A retro and modern cinema & sci-fi quiz.',
             instant_feedback=True,
             show_score_at_end=True,
-            show_correct_answers_at_end=True
+            show_correct_answers_at_end=True,
+            team_mode='team',
+            team_size=4,
+            owner_id=admin.id
         )
         db.session.add(quiz2)
         db.session.flush()
@@ -222,13 +232,13 @@ def load_demo_data():
         
         team_past1 = Team(
             name='CyberPunks',
-            max_size=5,
+            max_size=4,
             event_id=past_event1.id,
             score=85
         )
         team_past2 = Team(
             name='StarGazers',
-            max_size=5,
+            max_size=4,
             event_id=past_event1.id,
             score=70
         )
@@ -241,7 +251,11 @@ def load_demo_data():
             description='Exploring capitals, continents, and ancient monuments.',
             instant_feedback=False,
             show_score_at_end=True,
-            show_correct_answers_at_end=True
+            show_correct_answers_at_end=True,
+            team_mode='individual',
+            team_size=1,
+            time_limit_minutes=15,
+            owner_id=admin.id
         )
         db.session.add(quiz3)
         db.session.flush()
@@ -273,19 +287,25 @@ def load_demo_data():
         
         team_geo1 = Team(
             name='Globetrotters',
-            max_size=5,
+            max_size=4,
             event_id=past_event2.id,
             score=95
         )
         team_geo2 = Team(
             name='MapExplorers',
-            max_size=5,
+            max_size=4,
             event_id=past_event2.id,
             score=60
         )
         db.session.add(team_geo1)
         db.session.add(team_geo2)
-        
+
+        # An event may contain more than one quiz. `quiz_id` remains the primary
+        # quiz while `quizzes` holds all quizzes offered by the event.
+        active_event.quizzes = [quiz1, quiz3]
+        past_event1.quizzes = [quiz2]
+        past_event2.quizzes = [quiz3]
+
         db.session.commit()
         print("Demo data loaded successfully!")
         print("\nCreated Users:")

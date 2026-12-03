@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Quiz App 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-15 15:42+0200\n"
+"POT-Creation-Date: 2026-12-03 09:25+0100\n"
 "PO-Revision-Date: 2026-10-15 00:00+0000\n"
 "Last-Translator: Quiz App Team\n"
 "Language: en\n"
@@ -14,307 +14,232 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.18.0\n"
 
-#: app/__init__.py:27
-msgid "Please log in to access this page."
-msgstr "Please log in to access this page."
-
-#: app/admin/forms.py:7 app/templates/admin/dashboard.html:24
-msgid "Title"
-msgstr "Title"
-
-#: app/admin/forms.py:8 app/admin/forms.py:16 app/admin/forms.py:40
-#: app/templates/admin/dashboard.html:25
-msgid "Description"
-msgstr "Description"
-
-#: app/admin/forms.py:9
-msgid "Instant feedback on answers"
-msgstr ""
-
-#: app/admin/forms.py:10
-#, fuzzy
-msgid "Show score at quiz end"
-msgstr "Create Quiz"
-
-#: app/admin/forms.py:11
-msgid "Show correct answers at quiz end"
-msgstr ""
-
-#: app/admin/forms.py:12
-#, fuzzy
-msgid "Save Quiz"
-msgstr "Start Quiz"
-
-#: app/admin/forms.py:15
-msgid "Group Name"
-msgstr ""
-
-#: app/admin/forms.py:17
-msgid "Allow returning to previous group"
-msgstr ""
-
-#: app/admin/forms.py:18
-msgid "Save Group"
-msgstr ""
-
-#: app/admin/forms.py:21
-#, fuzzy
-msgid "Question Group / Page"
-msgstr "Question Type"
-
-#: app/admin/forms.py:22 app/templates/quiz/quiz.html:73
-msgid "Question"
-msgstr "Question"
-
-#: app/admin/forms.py:23
-msgid "Question Type"
-msgstr "Question Type"
-
-#: app/admin/forms.py:24
-msgid "Multiple Choice"
-msgstr "Multiple Choice"
-
-#: app/admin/forms.py:25 app/templates/admin/edit_quiz.html:117
-#: app/templates/quiz/quiz.html:75
-msgid "Free Text"
-msgstr "Free Text"
-
-#: app/admin/forms.py:26 app/templates/admin/edit_quiz.html:119
-#: app/templates/quiz/quiz.html:76
-msgid "Multiple Select"
-msgstr "Multiple Select"
-
-#: app/admin/forms.py:28 app/templates/admin/add_question.html:30
-#: app/templates/admin/edit_question.html:30
-msgid "Option A"
-msgstr "Option A"
-
-#: app/admin/forms.py:29 app/templates/admin/add_question.html:34
-#: app/templates/admin/edit_question.html:34
-msgid "Option B"
-msgstr "Option B"
-
-#: app/admin/forms.py:30 app/templates/admin/add_question.html:38
-#: app/templates/admin/edit_question.html:38
-msgid "Option C"
-msgstr "Option C"
-
-#: app/admin/forms.py:31 app/templates/admin/add_question.html:42
-#: app/templates/admin/edit_question.html:42
-msgid "Option D"
-msgstr "Option D"
-
-#: app/admin/forms.py:32
-msgid "Correct Answer (a,b,c,d or comma-separated)"
-msgstr "Correct Answer (a,b,c,d or comma-separated)"
-
-#: app/admin/forms.py:33
-msgid "Correct Answers (one per line for free-text)"
-msgstr "Correct Answers (one per line for free-text)"
-
-#: app/admin/forms.py:34
-msgid "Points"
-msgstr "Points"
-
-#: app/admin/forms.py:35
-msgid "Requires Manual Review (for free-text)"
-msgstr "Requires Manual Review (for free-text)"
-
-#: app/admin/forms.py:36
-msgid "Save Question"
-msgstr "Save Question"
-
-#: app/admin/forms.py:39
-msgid "Event Name"
-msgstr "Event Name"
-
-#: app/admin/forms.py:41 app/templates/quiz/event_detail.html:29
-msgid "Start Time"
-msgstr "Start Time"
-
-#: app/admin/forms.py:42 app/templates/quiz/event_detail.html:33
-msgid "End Time"
-msgstr "End Time"
-
-#: app/admin/forms.py:43 app/templates/events.html:92
-#: app/templates/index.html:92 app/templates/quiz/event_detail.html:37
-#: app/templates/quiz/quiz.html:2
-msgid "Quiz"
-msgstr "Quiz"
-
-#: app/admin/forms.py:44 app/templates/admin/create_event.html:2
-#: app/templates/admin/create_event.html:5
-#: app/templates/admin/dashboard.html:57
-msgid "Create Event"
-msgstr "Create Event"
-
-#: app/admin/forms.py:47 app/quiz/forms.py:7
-msgid "Team Name"
-msgstr "Team Name"
-
-#: app/admin/forms.py:48 app/quiz/forms.py:8
-msgid "Max Team Size"
-msgstr "Max Team Size"
-
-#: app/admin/forms.py:49 app/templates/admin/dashboard.html:121
-#: app/templates/quiz/create_team.html:13
-msgid "Event"
-msgstr "Event"
-
-#: app/admin/forms.py:50 app/templates/admin/create_team.html:2
-#: app/templates/admin/create_team.html:5
-#: app/templates/admin/dashboard.html:111
-msgid "Create Team"
-msgstr "Create Team"
-
-#: app/admin/routes.py:14
+#: app/admin/routes.py:24
 msgid "Admin access required"
 msgstr "Admin access required"
 
-#: app/admin/routes.py:43
+#: app/admin/routes.py:34
+msgid "Only the first administrator can manage administrators"
+msgstr "Only the first administrator can manage administrators"
+
+#: app/admin/routes.py:100
 msgid "Quiz created successfully"
 msgstr "Quiz created successfully"
 
-#: app/admin/routes.py:60
-#, fuzzy
+#: app/admin/routes.py:111 app/admin/routes.py:147 app/admin/routes.py:201 app/admin/routes.py:227 app/admin/routes.py:248
+#: app/admin/routes.py:264 app/admin/routes.py:302 app/admin/routes.py:316 app/admin/routes.py:360
+msgid "You can only edit quizzes that you created"
+msgstr "You can only edit quizzes that you created"
+
+#: app/admin/routes.py:128
 msgid "Quiz updated successfully"
-msgstr "Question updated successfully"
+msgstr "Quiz updated successfully"
 
-#: app/admin/routes.py:84
-#, fuzzy
-msgid "Question group added successfully"
-msgstr "Question added successfully"
+#: app/admin/routes.py:153
+msgid "Set the number of blocks and questions per block first"
+msgstr "Set the number of blocks and questions per block first"
 
-#: app/admin/routes.py:99
-#, fuzzy
-msgid "Question group updated successfully"
-msgstr "Question updated successfully"
+#: app/admin/routes.py:164
+#, python-format
+msgid "Block %(number)s"
+msgstr "Block %(number)s"
 
-#: app/admin/routes.py:113
-#, fuzzy
-msgid "Question group deleted"
-msgstr "Question deleted"
+#: app/admin/routes.py:184
+msgid "New question"
+msgstr "New question"
 
-#: app/admin/routes.py:123 app/admin/routes.py:167
-msgid "-- No Group (Default) --"
-msgstr ""
+#: app/admin/routes.py:191
+msgid "Blocks and questions generated. You can edit them below."
+msgstr "Blocks and questions generated. You can edit them below."
 
-#: app/admin/routes.py:145
+#: app/admin/routes.py:216
+msgid "Question block added successfully"
+msgstr "Question block added successfully"
+
+#: app/admin/routes.py:236
+msgid "Question block updated successfully"
+msgstr "Question block updated successfully"
+
+#: app/admin/routes.py:254
+msgid "Question block deleted"
+msgstr "Question block deleted"
+
+#: app/admin/routes.py:268 app/admin/routes.py:320
+msgid "-- No Block (Default) --"
+msgstr "-- No Block (Default) --"
+
+#: app/admin/routes.py:290
 msgid "Question added successfully"
 msgstr "Question added successfully"
 
-#: app/admin/routes.py:157
+#: app/admin/routes.py:306
 msgid "Question deleted"
 msgstr "Question deleted"
 
-#: app/admin/routes.py:182
+#: app/admin/routes.py:335
 msgid "Question updated successfully"
 msgstr "Question updated successfully"
 
-#: app/admin/routes.py:231
+#: app/admin/routes.py:392
 msgid "Event created successfully"
 msgstr "Event created successfully"
 
-#: app/admin/routes.py:243
+#: app/admin/routes.py:418
+msgid "Event updated successfully"
+msgstr "Event updated successfully"
+
+#: app/admin/routes.py:431
 msgid "Event activated"
 msgstr "Event activated"
 
-#: app/admin/routes.py:245
+#: app/admin/routes.py:433
 msgid "Event deactivated"
 msgstr "Event deactivated"
 
-#: app/admin/routes.py:262
+#: app/admin/routes.py:451
+msgid "Event deleted"
+msgstr "Event deleted"
+
+#: app/admin/routes.py:469
 msgid "Team created successfully"
 msgstr "Team created successfully"
 
-#: app/admin/routes.py:273
+#: app/admin/routes.py:482
 msgid "Team deleted"
 msgstr "Team deleted"
 
-#: app/api/routes.py:15 app/quiz/routes.py:22 app/quiz/routes.py:160
+#: app/admin/routes.py:493
+msgid "Username or email is already in use"
+msgstr "Username or email is already in use"
+
+#: app/admin/routes.py:504
+msgid "Administrator created successfully"
+msgstr "Administrator created successfully"
+
+#: app/admin/routes.py:516
+msgid "This administrator cannot be removed"
+msgstr "This administrator cannot be removed"
+
+#: app/admin/routes.py:520
+msgid "Administrator rights removed"
+msgstr "Administrator rights removed"
+
+#: app/admin/routes.py:543
+msgid "You can only handle complaints for your own quizzes"
+msgstr "You can only handle complaints for your own quizzes"
+
+#: app/admin/routes.py:572
+msgid "Complaint accepted and points awarded"
+msgstr "Complaint accepted and points awarded"
+
+#: app/admin/routes.py:578 app/templates/quiz/results.html:178
+msgid "Complaint rejected"
+msgstr "Complaint rejected"
+
+#: app/api/routes.py:67 app/api/routes.py:447 app/api/routes.py:467 app/api/routes.py:488 app/api/routes.py:556
+#: app/quiz/routes.py:67 app/quiz/routes.py:106 app/quiz/routes.py:273 app/quiz/routes.py:327
+msgid "Quiz not found for this event"
+msgstr "Quiz not found for this event"
+
+#: app/api/routes.py:70 app/quiz/routes.py:70 app/quiz/routes.py:102 app/quiz/routes.py:276
 msgid "Event is not active"
 msgstr "Event is not active"
 
-#: app/api/routes.py:18 app/quiz/routes.py:164
+#: app/api/routes.py:74 app/api/routes.py:288 app/quiz/routes.py:286
 msgid "You must join a team first"
 msgstr "You must join a team first"
 
-#: app/api/routes.py:35 app/api/routes.py:111
-#: app/templates/admin/dashboard.html:26 app/templates/admin/edit_quiz.html:101
-#: app/templates/quiz/event_detail.html:41
+#: app/api/routes.py:77
+msgid "Your team is bigger than the allowed team size"
+msgstr "Your team is bigger than the allowed team size"
+
+#: app/api/routes.py:108 app/api/routes.py:181 app/templates/admin/dashboard.html:34 app/templates/admin/edit_quiz.html:162
 msgid "Questions"
 msgstr "Questions"
 
-#: app/api/routes.py:99
-#, fuzzy
+#: app/api/routes.py:173
 msgid "General Questions"
-msgstr "questions"
+msgstr "General Questions"
 
-#: app/api/routes.py:162
-#, fuzzy
+#: app/api/routes.py:262 app/api/routes.py:343
 msgid "Question ID is required"
-msgstr "Question deleted"
+msgstr "Question ID is required"
 
-#: app/api/routes.py:170 app/quiz/routes.py:192
+#: app/api/routes.py:269
+msgid "Question does not belong to this quiz"
+msgstr "Question does not belong to this quiz"
+
+#: app/api/routes.py:271
+msgid "Invalid quiz"
+msgstr "Invalid quiz"
+
+#: app/api/routes.py:290 app/templates/quiz/quiz.html:169
+msgid "Only the member with writing rights can answer"
+msgstr "Only the member with writing rights can answer"
+
+#: app/api/routes.py:295 app/api/routes.py:305
+msgid "Time is up"
+msgstr "Time is up"
+
+#: app/api/routes.py:299
+msgid "Quiz already completed"
+msgstr "Quiz already completed"
+
+#: app/api/routes.py:356 app/quiz/routes.py:366
 msgid "You have already answered this question"
 msgstr "You have already answered this question"
 
-#: app/api/routes.py:227
-#, fuzzy
+#: app/api/routes.py:369
 msgid "Correct!"
-msgstr "Correct"
+msgstr "Correct!"
 
-#: app/api/routes.py:227 app/quiz/routes.py:234
+#: app/api/routes.py:370 app/quiz/routes.py:371
 msgid "Answer submitted! It will be reviewed manually."
 msgstr "Answer submitted! It will be reviewed manually."
 
-#: app/api/routes.py:227
-#, fuzzy
+#: app/api/routes.py:370
 msgid "Incorrect!"
-msgstr "Incorrect"
+msgstr "Incorrect!"
 
-#: app/api/routes.py:229 app/quiz/routes.py:241 app/templates/quiz/quiz.html:86
+#: app/api/routes.py:373 app/quiz/routes.py:377 app/templates/quiz/quiz.html:162
 msgid "Answer saved!"
-msgstr ""
+msgstr "Answer saved!"
 
-#: app/auth/forms.py:8 app/auth/forms.py:14
-msgid "Username"
-msgstr "Username"
+#: app/api/routes.py:391
+msgid "You cannot submit a complaint for this answer"
+msgstr "You cannot submit a complaint for this answer"
 
-#: app/auth/forms.py:9 app/auth/forms.py:16
-msgid "Password"
-msgstr "Password"
+#: app/api/routes.py:394
+msgid "The answer is already correct"
+msgstr "The answer is already correct"
 
-#: app/auth/forms.py:10
-msgid "Remember Me"
-msgstr "Remember Me"
+#: app/api/routes.py:400
+msgid "Invalid complaint reason"
+msgstr "Invalid complaint reason"
 
-#: app/auth/forms.py:11 app/templates/auth/login.html:2
-#: app/templates/auth/login.html:5
-msgid "Sign In"
-msgstr "Sign In"
+#: app/api/routes.py:402
+msgid "Please explain your complaint"
+msgstr "Please explain your complaint"
 
-#: app/auth/forms.py:15
-msgid "Email"
-msgstr "Email"
+#: app/api/routes.py:434
+msgid "Only the member with writing rights can navigate"
+msgstr "Only the member with writing rights can navigate"
 
-#: app/auth/forms.py:17
-msgid "Repeat Password"
-msgstr "Repeat Password"
+#: app/api/routes.py:491 app/api/routes.py:529
+msgid "No active team session"
+msgstr "No active team session"
 
-#: app/auth/forms.py:18 app/templates/auth/register.html:2
-#: app/templates/auth/register.html:5 app/templates/base.html:76
-#: app/templates/quiz/event_detail.html:217
-msgid "Register"
-msgstr "Register"
+#: app/api/routes.py:534
+msgid "Only the writer or the captain can pass writing rights"
+msgstr "Only the writer or the captain can pass writing rights"
 
-#: app/auth/forms.py:23
-msgid "Please use a different username."
-msgstr "Please use a different username."
+#: app/api/routes.py:539
+msgid "Invalid user"
+msgstr "Invalid user"
 
-#: app/auth/forms.py:28
-msgid "Please use a different email address."
-msgstr "Please use a different email address."
+#: app/api/routes.py:542
+msgid "The selected user is not in your team"
+msgstr "The selected user is not in your team"
 
 #: app/auth/routes.py:17
 msgid "Invalid username or password"
@@ -324,106 +249,131 @@ msgstr "Invalid username or password"
 msgid "Registration successful"
 msgstr "Registration successful"
 
-#: app/quiz/forms.py:9
-#, fuzzy
-msgid "Register Team"
-msgstr "Register here"
+#: app/quiz/routes.py:73
+msgid "You have already completed this quiz"
+msgstr "You have already completed this quiz"
 
-#: app/quiz/routes.py:26
-msgid "You are already in a team. You must leave your current team first."
-msgstr ""
-
-#: app/quiz/routes.py:33
-msgid "A team with this name already exists for this event"
-msgstr ""
-
-#: app/quiz/routes.py:47
-msgid "Team registered successfully! You are the team captain."
-msgstr ""
-
-#: app/quiz/routes.py:58
-#, fuzzy
-msgid "This event is no longer active."
-msgstr "Event is not active"
-
-#: app/quiz/routes.py:63
-#, fuzzy, python-format
-msgid "Please log in or register to join the team: %(team)s"
-msgstr "Please log in to join a team and participate."
-
-#: app/quiz/routes.py:68
-#, fuzzy
-msgid "You are already a member of this team."
-msgstr "You are already in a team"
-
-#: app/quiz/routes.py:72
-msgid ""
-"You are already in another team. You can only belong to one team at a "
-"time."
-msgstr ""
-
-#: app/quiz/routes.py:77
-#, fuzzy
-msgid "This team is already full."
-msgstr "Team is full"
+#: app/quiz/routes.py:78
+msgid "You must join or create a team first"
+msgstr "You must join or create a team first"
 
 #: app/quiz/routes.py:82
-#, python-format
-msgid "You have successfully joined %(team)s!"
-msgstr ""
+msgid "Your team has more members than allowed for this quiz"
+msgstr "Your team has more members than allowed for this quiz"
 
-#: app/quiz/routes.py:90
-msgid "Only the team captain can remove members."
-msgstr ""
+#: app/quiz/routes.py:92
+msgid "You are registered for the quiz"
+msgstr "You are registered for the quiz"
 
-#: app/quiz/routes.py:94
-msgid "The captain cannot be removed from the team. Use leave team instead."
-msgstr ""
+#: app/quiz/routes.py:109
+msgid "This quiz is played individually, no team is needed"
+msgstr "This quiz is played individually, no team is needed"
 
-#: app/quiz/routes.py:99
-#, fuzzy
-msgid "User is not in this team."
-msgstr "You are not in this team"
-
-#: app/quiz/routes.py:104
-#, python-format
-msgid "Member %(username)s has been removed from the team."
-msgstr ""
-
-#: app/quiz/routes.py:112
-msgid "Only the team captain can regenerate the invite link."
-msgstr ""
+#: app/quiz/routes.py:113
+msgid "You have already completed this quiz, you cannot start again in a new team"
+msgstr "You have already completed this quiz, you cannot start again in a new team"
 
 #: app/quiz/routes.py:117
+msgid "You are already in a team. You must leave your current team first."
+msgstr "You are already in a team. You must leave your current team first."
+
+#: app/quiz/routes.py:125
+msgid "A team with this name already exists for this event"
+msgstr "A team with this name already exists for this event"
+
+#: app/quiz/routes.py:141
+msgid "Team registered successfully! You are the team captain."
+msgstr "Team registered successfully! You are the team captain."
+
+#: app/quiz/routes.py:154
+msgid "This event is no longer active."
+msgstr "This event is no longer active."
+
+#: app/quiz/routes.py:159
+#, python-format
+msgid "Please log in or register to join the team: %(team)s"
+msgstr "Please log in or register to join the team: %(team)s"
+
+#: app/quiz/routes.py:164
+msgid "You are already a member of this team."
+msgstr "You are already a member of this team."
+
+#: app/quiz/routes.py:168
+msgid "You are already in another team. You can only belong to one team at a time."
+msgstr "You are already in another team. You can only belong to one team at a time."
+
+#: app/quiz/routes.py:172
+msgid "You have already completed this quiz, you cannot join a new team"
+msgstr "You have already completed this quiz, you cannot join a new team"
+
+#: app/quiz/routes.py:177
+msgid "This team is already full."
+msgstr "This team is already full."
+
+#: app/quiz/routes.py:183
+#, python-format
+msgid "You have successfully joined %(team)s!"
+msgstr "You have successfully joined %(team)s!"
+
+#: app/quiz/routes.py:192
+msgid "Only the team captain can remove members."
+msgstr "Only the team captain can remove members."
+
+#: app/quiz/routes.py:196
+msgid "The captain cannot be removed from the team. Use leave team instead."
+msgstr "The captain cannot be removed from the team. Use leave team instead."
+
+#: app/quiz/routes.py:201
+msgid "User is not in this team."
+msgstr "User is not in this team."
+
+#: app/quiz/routes.py:209
+#, python-format
+msgid "Member %(username)s has been removed from the team."
+msgstr "Member %(username)s has been removed from the team."
+
+#: app/quiz/routes.py:218
+msgid "Only the team captain can regenerate the invite link."
+msgstr "Only the team captain can regenerate the invite link."
+
+#: app/quiz/routes.py:223
 msgid "Invite link has been regenerated."
-msgstr ""
+msgstr "Invite link has been regenerated."
 
-#: app/quiz/routes.py:124
+#: app/quiz/routes.py:231
 msgid "Joining teams is only possible via captain invite link."
-msgstr ""
+msgstr "Joining teams is only possible via captain invite link."
 
-#: app/quiz/routes.py:132
+#: app/quiz/routes.py:241
 msgid "You are not in this team"
 msgstr "You are not in this team"
 
-#: app/quiz/routes.py:144
+#: app/quiz/routes.py:255
 #, python-format
 msgid "You left the team. Leadership has been transferred to %(user)s."
-msgstr ""
+msgstr "You left the team. Leadership has been transferred to %(user)s."
 
-#: app/quiz/routes.py:148
+#: app/quiz/routes.py:259
 msgid "You left and dissolved the team."
-msgstr ""
+msgstr "You left and dissolved the team."
 
-#: app/quiz/routes.py:150
+#: app/quiz/routes.py:261
 msgid "Left team successfully"
 msgstr "Left team successfully"
 
-#: app/quiz/routes.py:237
+#: app/quiz/routes.py:289
+msgid "Your team is bigger than the allowed team size for this quiz"
+msgstr "Your team is bigger than the allowed team size for this quiz"
+
+#: app/quiz/routes.py:293
+msgid "Your team has already completed this quiz"
+msgstr "Your team has already completed this quiz"
+
+#: app/quiz/routes.py:373
 msgid "Answer submitted! Correct"
 msgstr "Answer submitted! Correct"
 
-#: app/quiz/routes.py:239
+#: app/quiz/routes.py:375
 msgid "Answer submitted! Incorrect"
 msgstr "Answer submitted! Incorrect"
 
@@ -431,8 +381,7 @@ msgstr "Answer submitted! Incorrect"
 msgid "Home"
 msgstr "Home"
 
-#: app/templates/admin/dashboard.html:55 app/templates/base.html:36
-#: app/templates/events.html:2
+#: app/templates/admin/dashboard.html:72 app/templates/base.html:36 app/templates/events.html:2
 msgid "Events"
 msgstr "Events"
 
@@ -448,18 +397,22 @@ msgstr "Language"
 msgid "Logout"
 msgstr "Logout"
 
-#: app/templates/base.html:73 app/templates/quiz/event_detail.html:216
+#: app/templates/base.html:73 app/templates/quiz/event_detail.html:251
 msgid "Login"
 msgstr "Login"
+
+#: app/templates/auth/register.html:2 app/templates/auth/register.html:5 app/templates/base.html:76
+#: app/templates/quiz/event_detail.html:252
+msgid "Register"
+msgstr "Register"
 
 #: app/templates/base.html:101
 msgid "Quiz App - All rights reserved."
 msgstr "Quiz App - All rights reserved."
 
 #: app/templates/events.html:7
-#, fuzzy
 msgid "Quiz Events"
-msgstr "Events"
+msgstr "Quiz Events"
 
 #: app/templates/events.html:9 app/templates/index.html:9
 msgid "Participate in exciting quiz events and test your knowledge!"
@@ -469,77 +422,70 @@ msgstr "Participate in exciting quiz events and test your knowledge!"
 msgid "Active Events"
 msgstr "Active Events"
 
-#: app/templates/admin/dashboard.html:81 app/templates/events.html:25
-#: app/templates/index.html:25 app/templates/landing.html:166
-#: app/templates/quiz/event_detail.html:22
+#: app/templates/admin/dashboard.html:104 app/templates/events.html:25 app/templates/index.html:25
+#: app/templates/landing.html:166 app/templates/quiz/event_detail.html:22
 msgid "Active"
 msgstr "Active"
 
-#: app/templates/admin/edit_quiz.html:6 app/templates/events.html:31
-#: app/templates/events.html:85 app/templates/index.html:31
-#: app/templates/index.html:85 app/templates/landing.html:172
+#: app/templates/admin/edit_quiz.html:6 app/templates/events.html:31 app/templates/events.html:85
+#: app/templates/index.html:31 app/templates/index.html:85 app/templates/landing.html:172
 #: app/templates/quiz/event_detail.html:9
 msgid "No description available."
 msgstr "No description available."
 
-#: app/templates/admin/dashboard.html:67 app/templates/events.html:34
-#: app/templates/index.html:34
+#: app/templates/admin/dashboard.html:85 app/templates/events.html:34 app/templates/index.html:34
 msgid "Start"
 msgstr "Start"
 
-#: app/templates/admin/dashboard.html:68 app/templates/events.html:38
-#: app/templates/index.html:38
+#: app/templates/admin/dashboard.html:86 app/templates/events.html:38 app/templates/index.html:38
 msgid "End"
 msgstr "End"
 
-#: app/templates/admin/dashboard.html:109 app/templates/events.html:45
-#: app/templates/events.html:111 app/templates/index.html:45
-#: app/templates/index.html:111 app/templates/landing.html:176
+#: app/templates/admin/dashboard.html:183 app/templates/events.html:45 app/templates/events.html:111
+#: app/templates/index.html:45 app/templates/index.html:111 app/templates/landing.html:176
 msgid "Teams"
 msgstr "Teams"
 
 #: app/templates/events.html:47 app/templates/index.html:47
 msgid "Join & Play"
-msgstr ""
+msgstr "Join & Play"
 
 #: app/templates/events.html:59 app/templates/index.html:59
 msgid "No Active Events"
 msgstr "No Active Events"
 
 #: app/templates/events.html:60 app/templates/index.html:60
-#, fuzzy
-msgid ""
-"No active events at the moment. Check back later or browse past quizzes "
-"below!"
-msgstr "No active events at the moment. Check back later!"
+msgid "No active events at the moment. Check back later or browse past quizzes below!"
+msgstr "No active events at the moment. Check back later or browse past quizzes below!"
 
 #: app/templates/events.html:70 app/templates/index.html:70
-#, fuzzy
 msgid "Past Quizzes & Events"
-msgstr "Active Events"
+msgstr "Past Quizzes & Events"
 
-#: app/templates/events.html:79 app/templates/index.html:79
-#: app/templates/quiz/event_detail.html:24
+#: app/templates/events.html:79 app/templates/index.html:79 app/templates/quiz/event_detail.html:24
 msgid "Completed"
-msgstr ""
+msgstr "Completed"
 
 #: app/templates/events.html:88 app/templates/index.html:88
-#, fuzzy
 msgid "Ended"
-msgstr "End"
+msgstr "Ended"
+
+#: app/templates/admin/dashboard.html:145 app/templates/events.html:92 app/templates/index.html:92
+#: app/templates/quiz/create_team.html:18 app/templates/quiz/quiz.html:2
+msgid "Quiz"
+msgstr "Quiz"
 
 #: app/templates/events.html:102 app/templates/index.html:102
 msgid "Winner"
-msgstr ""
+msgstr "Winner"
 
 #: app/templates/events.html:113 app/templates/index.html:113
 msgid "Leaderboard & Details"
-msgstr ""
+msgstr "Leaderboard & Details"
 
 #: app/templates/events.html:122 app/templates/index.html:122
-#, fuzzy
 msgid "No past quiz events found."
-msgstr "No Active Events"
+msgstr "No past quiz events found."
 
 #: app/templates/index.html:7
 msgid "Welcome to Quiz App"
@@ -547,194 +493,180 @@ msgstr "Welcome to Quiz App"
 
 #: app/templates/landing.html:2
 msgid "Welcome"
-msgstr ""
+msgstr "Welcome"
 
 #: app/templates/landing.html:9
 msgid "Next Generation Interactive Quiz Platform"
-msgstr ""
+msgstr "Next Generation Interactive Quiz Platform"
 
 #: app/templates/landing.html:12
 msgid "Test Your Knowledge,"
-msgstr ""
+msgstr "Test Your Knowledge,"
 
 #: app/templates/landing.html:13
 msgid "Compete in Teams, Win Glory."
-msgstr ""
+msgstr "Compete in Teams, Win Glory."
 
 #: app/templates/landing.html:16
 msgid ""
-"Join real-time multi-group quiz championships, form dream teams with "
-"captain invite links, solve varied question types, and climb the live "
-"leaderboards."
+"Join real-time multi-group quiz championships, form dream teams with captain invite links, solve varied question "
+"types, and climb the live leaderboards."
 msgstr ""
+"Join real-time multi-group quiz championships, form dream teams with captain invite links, solve varied question "
+"types, and climb the live leaderboards."
 
 #: app/templates/landing.html:22
-#, fuzzy
 msgid "Explore Quiz Events"
-msgstr "Active Events"
+msgstr "Explore Quiz Events"
 
 #: app/templates/landing.html:27
-#, fuzzy
 msgid "Create Free Account"
-msgstr "Create Event"
+msgstr "Create Free Account"
 
 #: app/templates/landing.html:32
 msgid "View Leaderboards"
-msgstr ""
+msgstr "View Leaderboards"
 
 #: app/templates/landing.html:42
-#, fuzzy
 msgid "Live Events"
-msgstr "Active Events"
+msgstr "Live Events"
 
 #: app/templates/landing.html:48
-#, fuzzy
 msgid "Quizzes Created"
-msgstr "No quizzes created yet."
+msgstr "Quizzes Created"
 
 #: app/templates/landing.html:54
 msgid "Teams Competing"
-msgstr ""
+msgstr "Teams Competing"
 
 #: app/templates/landing.html:63
 msgid "Why You Will Love Quiz App"
-msgstr ""
+msgstr "Why You Will Love Quiz App"
 
 #: app/templates/landing.html:64
-msgid ""
-"Built from the ground up for speed, mobile responsiveness, and "
-"competitive excitement."
-msgstr ""
+msgid "Built from the ground up for speed, mobile responsiveness, and competitive excitement."
+msgstr "Built from the ground up for speed, mobile responsiveness, and competitive excitement."
 
 #: app/templates/landing.html:74
 msgid "Captain & Team System"
-msgstr ""
+msgstr "Captain & Team System"
 
 #: app/templates/landing.html:76
-msgid ""
-"Create your team, receive a unique invite link, and recruit teammates. "
-"Captains maintain full control over membership."
-msgstr ""
+msgid "Create your team, receive a unique invite link, and recruit teammates. Captains maintain full control over membership."
+msgstr "Create your team, receive a unique invite link, and recruit teammates. Captains maintain full control over membership."
 
 #: app/templates/landing.html:87
 msgid "Multi-Group Quizzes"
-msgstr ""
+msgstr "Multi-Group Quizzes"
 
 #: app/templates/landing.html:89
 msgid ""
-"Solve questions grouped into rounds with page-by-page flow, configurable "
-"backtracking rules, and instant answer feedback."
+"Solve questions grouped into rounds with page-by-page flow, configurable backtracking rules, and instant answer "
+"feedback."
 msgstr ""
+"Solve questions grouped into rounds with page-by-page flow, configurable backtracking rules, and instant answer "
+"feedback."
 
 #: app/templates/landing.html:100
 msgid "Live Scores & Past Archives"
-msgstr ""
+msgstr "Live Scores & Past Archives"
 
 #: app/templates/landing.html:102
-msgid ""
-"Track your standings against other teams in real time and celebrate past "
-"champions in our dedicated event archive."
-msgstr ""
+msgid "Track your standings against other teams in real time and celebrate past champions in our dedicated event archive."
+msgstr "Track your standings against other teams in real time and celebrate past champions in our dedicated event archive."
 
 #: app/templates/landing.html:113
-#, fuzzy
 msgid "Diverse Question Formats"
-msgstr "Add Question to"
+msgstr "Diverse Question Formats"
 
 #: app/templates/landing.html:115
-msgid ""
-"From classic multiple choice and multi-select to open-ended free text "
-"with automated or manual review grading."
-msgstr ""
+msgid "From classic multiple choice and multi-select to open-ended free text with automated or manual review grading."
+msgstr "From classic multiple choice and multi-select to open-ended free text with automated or manual review grading."
 
 #: app/templates/landing.html:126
 msgid "Powerful Admin Suite"
-msgstr ""
+msgstr "Powerful Admin Suite"
 
 #: app/templates/landing.html:128
 msgid ""
-"Organizers can easily create custom events, design question sets, reorder"
-" rounds, and manually grade open-ended answers."
+"Organizers can easily create custom events, design question sets, reorder rounds, and manually grade open-ended "
+"answers."
 msgstr ""
+"Organizers can easily create custom events, design question sets, reorder rounds, and manually grade open-ended "
+"answers."
 
 #: app/templates/landing.html:139
 msgid "Fully Mobile & Local"
-msgstr ""
+msgstr "Fully Mobile & Local"
 
 #: app/templates/landing.html:141
 msgid ""
-"Zero external CDN dependencies, ultra-fast loading, fully responsive "
-"touch UI, and multilingual support in English and Hungarian."
+"Zero external CDN dependencies, ultra-fast loading, fully responsive touch UI, and multilingual support in English "
+"and Hungarian."
 msgstr ""
+"Zero external CDN dependencies, ultra-fast loading, fully responsive touch UI, and multilingual support in English "
+"and Hungarian."
 
 #: app/templates/landing.html:153
-#, fuzzy
 msgid "Featured Live Events"
-msgstr "Active Events"
+msgstr "Featured Live Events"
 
 #: app/templates/landing.html:154
 msgid "Jump straight into active competitions happening right now."
-msgstr ""
+msgstr "Jump straight into active competitions happening right now."
 
 #: app/templates/landing.html:157
-#, fuzzy
 msgid "View All Events"
-msgstr "Events"
+msgstr "View All Events"
 
 #: app/templates/landing.html:178
 msgid "Play Now"
-msgstr ""
+msgstr "Play Now"
 
 #: app/templates/landing.html:191
 msgid "Ready to Test Your Skills?"
-msgstr ""
+msgstr "Ready to Test Your Skills?"
 
 #: app/templates/landing.html:193
-msgid ""
-"Assemble your team, challenge other players, and climb to the top of the "
-"leaderboard."
-msgstr ""
+msgid "Assemble your team, challenge other players, and climb to the top of the leaderboard."
+msgstr "Assemble your team, challenge other players, and climb to the top of the leaderboard."
 
 #: app/templates/landing.html:197
-#, fuzzy
 msgid "Browse All Events"
-msgstr "Events"
+msgstr "Browse All Events"
 
 #: app/templates/landing.html:201
-#, fuzzy
 msgid "Sign Up Now"
-msgstr "Sign in"
+msgstr "Sign Up Now"
 
 #: app/templates/admin/add_group.html:2 app/templates/admin/add_group.html:5
-#, fuzzy
-msgid "Add Question Group"
-msgstr "Add Question to"
+msgid "Add Question Block"
+msgstr "Add Question Block"
 
 #: app/templates/admin/add_group.html:18
-msgid "e.g. Group A / Section 1"
-msgstr ""
+msgid "e.g. Block A / Section 1"
+msgstr "e.g. Block A / Section 1"
 
 #: app/templates/admin/add_group.html:26
-msgid "Optional group instructions or description"
-msgstr ""
+msgid "Optional block instructions or description"
+msgstr "Optional block instructions or description"
 
 #: app/templates/admin/add_group.html:36 app/templates/admin/edit_group.html:36
-msgid "If enabled, users can go back to this group from subsequent groups."
-msgstr ""
+msgid "If enabled, users can go back to this block from subsequent blocks."
+msgstr "If enabled, users can go back to this block from subsequent blocks."
 
-#: app/templates/admin/add_group.html:42
-#: app/templates/admin/add_question.html:73
-#: app/templates/admin/create_event.html:37
-#: app/templates/admin/create_quiz.html:43
-#: app/templates/admin/create_team.html:29
-#: app/templates/admin/edit_group.html:42
-#: app/templates/admin/edit_question.html:73
-#: app/templates/quiz/create_team.html:36
+#: app/templates/admin/add_group.html:41 app/templates/admin/edit_group.html:41
+msgid "Players see a break screen after this block instead of jumping straight to the next one."
+msgstr "Players see a break screen after this block instead of jumping straight to the next one."
+
+#: app/templates/admin/add_group.html:47 app/templates/admin/add_question.html:66 app/templates/admin/create_event.html:62
+#: app/templates/admin/create_quiz.html:82 app/templates/admin/create_team.html:30 app/templates/admin/edit_group.html:47
+#: app/templates/admin/edit_question.html:66 app/templates/quiz/create_team.html:44 app/templates/quiz/quiz.html:127
+#: app/templates/quiz/results.html:88
 msgid "Cancel"
 msgstr "Cancel"
 
-#: app/templates/admin/add_question.html:2
-#: app/templates/admin/edit_quiz.html:88 app/templates/admin/edit_quiz.html:141
+#: app/templates/admin/add_question.html:2 app/templates/admin/edit_quiz.html:149 app/templates/admin/edit_quiz.html:201
 msgid "Add Question"
 msgstr "Add Question"
 
@@ -742,39 +674,188 @@ msgstr "Add Question"
 msgid "Add Question to"
 msgstr "Add Question to"
 
-#: app/templates/admin/add_question.html:20
-#: app/templates/admin/edit_question.html:20
+#: app/templates/admin/add_question.html:20 app/templates/admin/edit_question.html:20
 msgid "Enter question text here..."
 msgstr "Enter question text here..."
 
-#: app/templates/admin/add_question.html:48
-#: app/templates/admin/edit_question.html:48
+#: app/templates/admin/add_question.html:30 app/templates/admin/edit_question.html:30
+msgid "Option A"
+msgstr "Option A"
+
+#: app/templates/admin/add_question.html:34 app/templates/admin/edit_question.html:34
+msgid "Option B"
+msgstr "Option B"
+
+#: app/templates/admin/add_question.html:38 app/templates/admin/edit_question.html:38
+msgid "Option C"
+msgstr "Option C"
+
+#: app/templates/admin/add_question.html:42 app/templates/admin/edit_question.html:42
+msgid "Option D"
+msgstr "Option D"
+
+#: app/templates/admin/add_question.html:48 app/templates/admin/edit_question.html:48
 msgid "a, b, c, d or comma-separated for multiple"
 msgstr "a, b, c, d or comma-separated for multiple"
 
-#: app/templates/admin/add_question.html:49
-#: app/templates/admin/edit_question.html:49
+#: app/templates/admin/add_question.html:49 app/templates/admin/edit_question.html:49
 msgid "For multiple select: comma-separated like a,b,c"
 msgstr "For multiple select: comma-separated like a,b,c"
 
-#: app/templates/admin/add_question.html:54
-#: app/templates/admin/edit_question.html:54
+#: app/templates/admin/add_question.html:54 app/templates/admin/edit_question.html:54
 msgid "Enter correct answers (one per line)"
 msgstr "Enter correct answers (one per line)"
 
-#: app/templates/admin/add_question.html:55
-#: app/templates/admin/edit_question.html:55
+#: app/templates/admin/add_question.html:55 app/templates/admin/edit_question.html:55
 msgid "For free-text questions, enter all acceptable answers (one per line)"
 msgstr "For free-text questions, enter all acceptable answers (one per line)"
 
-#: app/templates/admin/add_question.html:63
-#: app/templates/admin/edit_question.html:63
-msgid "Enable manual review for free-text answers"
-msgstr "Enable manual review for free-text answers"
+#: app/templates/admin/add_question.html:61 app/templates/admin/edit_question.html:61
+msgid "Default is 1 point."
+msgstr "Default is 1 point."
+
+#: app/templates/admin/admins.html:2 app/templates/admin/admins.html:5 app/templates/admin/dashboard.html:13
+msgid "Manage Administrators"
+msgstr "Manage Administrators"
+
+#: app/templates/admin/admins.html:6
+msgid "The first administrator can create further administrators."
+msgstr "The first administrator can create further administrators."
+
+#: app/templates/admin/admins.html:12
+msgid "Create Administrator"
+msgstr "Create Administrator"
+
+#: app/templates/admin/admins.html:37
+msgid "Administrators"
+msgstr "Administrators"
+
+#: app/templates/admin/admins.html:43
+msgid "Username"
+msgstr "Username"
+
+#: app/templates/admin/admins.html:44
+msgid "Email"
+msgstr "Email"
+
+#: app/templates/admin/admins.html:45
+msgid "Role"
+msgstr "Role"
+
+#: app/templates/admin/admins.html:46 app/templates/admin/dashboard.html:36 app/templates/admin/dashboard.html:88
+#: app/templates/admin/dashboard.html:199
+msgid "Actions"
+msgstr "Actions"
+
+#: app/templates/admin/admins.html:56
+msgid "First administrator"
+msgstr "First administrator"
+
+#: app/templates/admin/admins.html:58
+msgid "Administrator"
+msgstr "Administrator"
+
+#: app/templates/admin/admins.html:64
+msgid "Remove admin"
+msgstr "Remove admin"
+
+#: app/templates/admin/complaints.html:2 app/templates/admin/complaints.html:5 app/templates/admin/dashboard.html:14
+#: app/templates/admin/dashboard.html:136
+msgid "Complaints"
+msgstr "Complaints"
+
+#: app/templates/admin/complaints.html:6
+msgid "Review the complaints submitted for your quizzes."
+msgstr "Review the complaints submitted for your quizzes."
+
+#: app/templates/admin/complaints.html:10 app/templates/admin/edit_quiz.html:155
+msgid "Back to Dashboard"
+msgstr "Back to Dashboard"
+
+#: app/templates/admin/complaints.html:15 app/templates/quiz/quiz.html:115 app/templates/quiz/results.html:76
+msgid "Typo / spelling mistake"
+msgstr "Typo / spelling mistake"
+
+#: app/templates/admin/complaints.html:16 app/templates/quiz/quiz.html:116 app/templates/quiz/results.html:77
+msgid "I wrote it in my own language"
+msgstr "I wrote it in my own language"
+
+#: app/templates/admin/complaints.html:17 app/templates/quiz/quiz.html:117 app/templates/quiz/results.html:78
+msgid "Another answer should also be accepted"
+msgstr "Another answer should also be accepted"
+
+#: app/templates/admin/complaints.html:18 app/templates/quiz/quiz.html:118 app/templates/quiz/results.html:79
+msgid "Other"
+msgstr "Other"
+
+#: app/templates/admin/complaints.html:30 app/templates/admin/dashboard.html:160
+msgid "Pending"
+msgstr "Pending"
+
+#: app/templates/admin/complaints.html:32 app/templates/admin/dashboard.html:162
+msgid "Accepted"
+msgstr "Accepted"
+
+#: app/templates/admin/complaints.html:34 app/templates/admin/dashboard.html:164
+msgid "Rejected"
+msgstr "Rejected"
+
+#: app/templates/admin/complaints.html:39 app/templates/quiz/quiz.html:147
+msgid "Question"
+msgstr "Question"
+
+#: app/templates/admin/complaints.html:40
+msgid "Given answer"
+msgstr "Given answer"
+
+#: app/templates/admin/complaints.html:42 app/templates/admin/dashboard.html:147 app/templates/quiz/quiz.html:113
+#: app/templates/quiz/results.html:74
+msgid "Reason"
+msgstr "Reason"
+
+#: app/templates/admin/complaints.html:43 app/templates/quiz/quiz.html:122 app/templates/quiz/results.html:83
+msgid "Explanation"
+msgstr "Explanation"
+
+#: app/templates/admin/complaints.html:46 app/templates/admin/complaints.html:51
+msgid "Admin comment"
+msgstr "Admin comment"
+
+#: app/templates/admin/complaints.html:52
+msgid "Optional comment"
+msgstr "Optional comment"
+
+#: app/templates/admin/complaints.html:55
+msgid "Accept & award points"
+msgstr "Accept & award points"
+
+#: app/templates/admin/complaints.html:56
+msgid "Reject"
+msgstr "Reject"
+
+#: app/templates/admin/complaints.html:66 app/templates/admin/dashboard.html:175
+msgid "No complaints yet."
+msgstr "No complaints yet."
+
+#: app/templates/admin/complaints.html:67
+msgid "Complaints from your quizzes will appear here."
+msgstr "Complaints from your quizzes will appear here."
+
+#: app/templates/admin/create_event.html:2 app/templates/admin/create_event.html:5
+msgid "Edit Event"
+msgstr "Edit Event"
+
+#: app/templates/admin/create_event.html:2 app/templates/admin/create_event.html:5 app/templates/admin/dashboard.html:74
+msgid "Create Event"
+msgstr "Create Event"
 
 #: app/templates/admin/create_event.html:6
 msgid "Schedule a new quiz event"
 msgstr "Schedule a new quiz event"
+
+#: app/templates/admin/create_event.html:6
+msgid "Modify the event, its status and its quizzes"
+msgstr "Modify the event, its status and its quizzes"
 
 #: app/templates/admin/create_event.html:17
 msgid "Enter event name"
@@ -784,8 +865,27 @@ msgstr "Enter event name"
 msgid "Enter event description"
 msgstr "Enter event description"
 
-#: app/templates/admin/create_quiz.html:2
-#: app/templates/admin/create_quiz.html:5 app/templates/admin/dashboard.html:15
+#: app/templates/admin/create_event.html:36
+msgid "Search quizzes by title or date..."
+msgstr "Search quizzes by title or date..."
+
+#: app/templates/admin/create_event.html:46
+msgid "Select one or more quizzes. The creation date is shown next to each quiz."
+msgstr "Select one or more quizzes. The creation date is shown next to each quiz."
+
+#: app/templates/admin/create_event.html:56
+msgid "Inactive events are hidden from players, but can still be edited."
+msgstr "Inactive events are hidden from players, but can still be edited."
+
+#: app/templates/admin/create_event.html:66 app/templates/admin/dashboard.html:115
+msgid "Delete this event?"
+msgstr "Delete this event?"
+
+#: app/templates/admin/create_event.html:67
+msgid "Delete Event"
+msgstr "Delete Event"
+
+#: app/templates/admin/create_quiz.html:2 app/templates/admin/create_quiz.html:5 app/templates/admin/dashboard.html:22
 msgid "Create Quiz"
 msgstr "Create Quiz"
 
@@ -801,26 +901,33 @@ msgstr "Enter quiz title"
 msgid "Enter quiz description"
 msgstr "Enter quiz description"
 
-#: app/templates/admin/create_quiz.html:24
-msgid "Quiz Settings & Feedback"
-msgstr ""
+#: app/templates/admin/create_quiz.html:25 app/templates/admin/edit_quiz.html:28
+msgid "Participation & Timer"
+msgstr "Participation & Timer"
 
-#: app/templates/admin/create_quiz.html:28
-#: app/templates/admin/edit_quiz.html:28
-msgid ""
-"Show immediate correct/incorrect feedback right after answering each "
-"question."
-msgstr ""
+#: app/templates/admin/create_quiz.html:34
+msgid "Maximum 4 players. Used for team quizzes."
+msgstr "Maximum 4 players. Used for team quizzes."
 
-#: app/templates/admin/create_quiz.html:33
-#: app/templates/admin/edit_quiz.html:33
-msgid "Display total earned points and percentage on the final quiz summary page."
-msgstr ""
+#: app/templates/admin/create_quiz.html:39 app/templates/admin/edit_quiz.html:42
+msgid "Leave empty for no timer."
+msgstr "Leave empty for no timer."
 
-#: app/templates/admin/create_quiz.html:38
-#: app/templates/admin/edit_quiz.html:38
-msgid "Display correct answers and comparison on the final quiz summary page."
-msgstr ""
+#: app/templates/admin/create_quiz.html:45 app/templates/admin/edit_quiz.html:48
+msgid "Blocks & Questions"
+msgstr "Blocks & Questions"
+
+#: app/templates/admin/create_quiz.html:62
+msgid "You can generate the blocks and editable questions after saving the quiz."
+msgstr "You can generate the blocks and editable questions after saving the quiz."
+
+#: app/templates/admin/create_quiz.html:66 app/templates/admin/edit_quiz.html:68
+msgid "Feedback & End Screen Options"
+msgstr "Feedback & End Screen Options"
+
+#: app/templates/admin/create_team.html:2 app/templates/admin/create_team.html:5 app/templates/admin/dashboard.html:185
+msgid "Create Team"
+msgstr "Create Team"
 
 #: app/templates/admin/create_team.html:6
 msgid "Create a new team for an event"
@@ -830,92 +937,126 @@ msgstr "Create a new team for an event"
 msgid "Enter team name"
 msgstr "Enter team name"
 
+#: app/templates/admin/create_team.html:22
+msgid "A team can have at most 4 players."
+msgstr "A team can have at most 4 players."
+
 #: app/templates/admin/dashboard.html:2 app/templates/admin/dashboard.html:5
 msgid "Admin Dashboard"
 msgstr "Admin Dashboard"
 
 #: app/templates/admin/dashboard.html:6
-msgid "Manage quizzes, events, and teams"
-msgstr "Manage quizzes, events, and teams"
+msgid "Manage quizzes, events, teams and complaints"
+msgstr "Manage quizzes, events, teams and complaints"
 
-#: app/templates/admin/dashboard.html:13
+#: app/templates/admin/dashboard.html:20 app/templates/admin/dashboard.html:84 app/templates/quiz/event_detail.html:38
 msgid "Quizzes"
 msgstr "Quizzes"
 
-#: app/templates/admin/dashboard.html:27 app/templates/admin/dashboard.html:70
-#: app/templates/admin/dashboard.html:125
-msgid "Actions"
-msgstr "Actions"
+#: app/templates/admin/dashboard.html:31
+msgid "Title"
+msgstr "Title"
 
-#: app/templates/admin/dashboard.html:37 app/templates/admin/edit_quiz.html:70
-#: app/templates/admin/edit_quiz.html:126
+#: app/templates/admin/dashboard.html:32 app/templates/admin/dashboard.html:149
+msgid "Created"
+msgstr "Created"
+
+#: app/templates/admin/dashboard.html:33
+msgid "Mode"
+msgstr "Mode"
+
+#: app/templates/admin/dashboard.html:35
+msgid "Owner"
+msgstr "Owner"
+
+#: app/templates/admin/dashboard.html:46 app/templates/quiz/event_detail.html:46 app/templates/quiz/quiz.html:30
+msgid "Individual"
+msgstr "Individual"
+
+#: app/templates/admin/dashboard.html:48 app/templates/quiz/event_detail.html:48 app/templates/quiz/event_detail.html:108
+#: app/templates/quiz/quiz.html:30 app/templates/quiz/results.html:26
+msgid "Team"
+msgstr "Team"
+
+#: app/templates/admin/dashboard.html:54 app/templates/admin/dashboard.html:111 app/templates/admin/edit_quiz.html:113
+#: app/templates/admin/edit_quiz.html:186
 msgid "Edit"
 msgstr "Edit"
 
-#: app/templates/admin/dashboard.html:46
+#: app/templates/admin/dashboard.html:63
 msgid "No quizzes created yet."
 msgstr "No quizzes created yet."
 
-#: app/templates/admin/dashboard.html:47
+#: app/templates/admin/dashboard.html:64
 msgid "Create your first quiz"
 msgstr "Create your first quiz"
 
-#: app/templates/admin/dashboard.html:66 app/templates/admin/dashboard.html:120
+#: app/templates/admin/dashboard.html:83 app/templates/admin/dashboard.html:194
 msgid "Name"
 msgstr "Name"
 
-#: app/templates/admin/dashboard.html:69
+#: app/templates/admin/dashboard.html:87 app/templates/admin/dashboard.html:148
 msgid "Status"
 msgstr "Status"
 
-#: app/templates/admin/dashboard.html:83
+#: app/templates/admin/dashboard.html:106
 msgid "Inactive"
 msgstr "Inactive"
 
-#: app/templates/admin/dashboard.html:89
+#: app/templates/admin/dashboard.html:113
 msgid "Toggle"
 msgstr "Toggle"
 
-#: app/templates/admin/dashboard.html:100
-msgid "No events created yet."
-msgstr "No events created yet."
-
-#: app/templates/admin/dashboard.html:101
-msgid "Create your first event"
-msgstr "Create your first event"
-
-#: app/templates/admin/dashboard.html:122
-msgid "Members"
-msgstr "Members"
-
-#: app/templates/admin/dashboard.html:123
-msgid "Max Size"
-msgstr "Max Size"
-
-#: app/templates/admin/dashboard.html:124 app/templates/quiz/quiz.html:19
-msgid "Score"
-msgstr "Score"
-
-#: app/templates/admin/dashboard.html:138 app/templates/admin/edit_quiz.html:72
-#: app/templates/admin/edit_quiz.html:128
+#: app/templates/admin/dashboard.html:116 app/templates/admin/dashboard.html:212 app/templates/admin/edit_quiz.html:115
+#: app/templates/admin/edit_quiz.html:188
 msgid "Delete"
 msgstr "Delete"
 
-#: app/templates/admin/dashboard.html:148
+#: app/templates/admin/dashboard.html:127
+msgid "No events created yet."
+msgstr "No events created yet."
+
+#: app/templates/admin/dashboard.html:128
+msgid "Create your first event"
+msgstr "Create your first event"
+
+#: app/templates/admin/dashboard.html:137
+msgid "Open complaints"
+msgstr "Open complaints"
+
+#: app/templates/admin/dashboard.html:146
+msgid "User"
+msgstr "User"
+
+#: app/templates/admin/dashboard.html:195 app/templates/quiz/create_team.html:15
+msgid "Event"
+msgstr "Event"
+
+#: app/templates/admin/dashboard.html:196
+msgid "Members"
+msgstr "Members"
+
+#: app/templates/admin/dashboard.html:197
+msgid "Max Size"
+msgstr "Max Size"
+
+#: app/templates/admin/dashboard.html:198 app/templates/quiz/quiz.html:34
+msgid "Score"
+msgstr "Score"
+
+#: app/templates/admin/dashboard.html:222
 msgid "No teams created yet."
 msgstr "No teams created yet."
 
-#: app/templates/admin/dashboard.html:149
+#: app/templates/admin/dashboard.html:223
 msgid "Create your first team"
 msgstr "Create your first team"
 
 #: app/templates/admin/edit_group.html:2 app/templates/admin/edit_group.html:5
-#, fuzzy
-msgid "Edit Question Group"
-msgstr "Edit Question"
+msgid "Edit Question Block"
+msgstr "Edit Question Block"
 
-#: app/templates/admin/edit_question.html:2
-#: app/templates/admin/edit_question.html:5
+#: app/templates/admin/edit_question.html:2 app/templates/admin/edit_question.html:5
 msgid "Edit Question"
 msgstr "Edit Question"
 
@@ -923,61 +1064,93 @@ msgstr "Edit Question"
 msgid "Edit Quiz"
 msgstr "Edit Quiz"
 
-#: app/templates/admin/edit_quiz.html:12
+#: app/templates/admin/edit_quiz.html:8
+msgid "Created by"
+msgstr "Created by"
+
+#: app/templates/admin/edit_quiz.html:15
 msgid "Quiz Details & Settings"
-msgstr ""
+msgstr "Quiz Details & Settings"
 
-#: app/templates/admin/edit_quiz.html:24
-msgid "Feedback & End Screen Options"
-msgstr ""
+#: app/templates/admin/edit_quiz.html:37
+msgid "Maximum 4 players."
+msgstr "Maximum 4 players."
 
-#: app/templates/admin/edit_quiz.html:50
-#, fuzzy
-msgid "Question Groups / Pages"
-msgstr "Question Type"
+#: app/templates/admin/edit_quiz.html:72
+msgid "Show immediate correct/incorrect feedback right after answering each question."
+msgstr "Show immediate correct/incorrect feedback right after answering each question."
 
-#: app/templates/admin/edit_quiz.html:51 app/templates/admin/edit_quiz.html:91
-msgid "Add Group"
-msgstr ""
+#: app/templates/admin/edit_quiz.html:92 app/templates/admin/edit_quiz.html:133
+msgid "Blocks"
+msgstr "Blocks"
 
-#: app/templates/admin/edit_quiz.html:61
-#: app/templates/quiz/event_detail.html:42
+#: app/templates/admin/edit_quiz.html:93 app/templates/admin/edit_quiz.html:152
+msgid "Add Block"
+msgstr "Add Block"
+
+#: app/templates/admin/edit_quiz.html:103 app/templates/quiz/event_detail.html:55
 msgid "questions"
 msgstr "questions"
 
-#: app/templates/admin/edit_quiz.html:63
+#: app/templates/admin/edit_quiz.html:104
+msgid "Break after"
+msgstr "Break after"
+
+#: app/templates/admin/edit_quiz.html:106
 msgid "Backtrack allowed"
-msgstr ""
+msgstr "Backtrack allowed"
 
-#: app/templates/admin/edit_quiz.html:65
+#: app/templates/admin/edit_quiz.html:108
 msgid "No backtrack"
-msgstr ""
+msgstr "No backtrack"
 
-#: app/templates/admin/edit_quiz.html:80
-msgid ""
-"No groups created yet. All questions will appear on a single page by "
-"default."
-msgstr ""
+#: app/templates/admin/edit_quiz.html:123
+msgid "No blocks created yet. All questions will appear on a single page by default."
+msgstr "No blocks created yet. All questions will appear on a single page by default."
 
-#: app/templates/admin/edit_quiz.html:94
-msgid "Back to Dashboard"
-msgstr "Back to Dashboard"
+#: app/templates/admin/edit_quiz.html:128
+msgid "Generate Blocks & Questions"
+msgstr "Generate Blocks & Questions"
 
-#: app/templates/admin/edit_quiz.html:102
+#: app/templates/admin/edit_quiz.html:129
+msgid "The generator adds the missing blocks and blank, editable questions. Existing content is kept."
+msgstr "The generator adds the missing blocks and blank, editable questions. Existing content is kept."
+
+#: app/templates/admin/edit_quiz.html:137
+msgid "Questions / block"
+msgstr "Questions / block"
+
+#: app/templates/admin/edit_quiz.html:141
+msgid "Generate"
+msgstr "Generate"
+
+#: app/templates/admin/edit_quiz.html:163
 msgid "Drag to reorder questions"
 msgstr "Drag to reorder questions"
 
-#: app/templates/admin/edit_quiz.html:122 app/templates/quiz/quiz.html:74
+#: app/templates/admin/edit_quiz.html:177 app/templates/quiz/quiz.html:149
+msgid "Free Text"
+msgstr "Free Text"
+
+#: app/templates/admin/edit_quiz.html:179 app/templates/quiz/quiz.html:150
+msgid "Multiple Select"
+msgstr "Multiple Select"
+
+#: app/templates/admin/edit_quiz.html:182 app/templates/quiz/quiz.html:148
 msgid "points"
 msgstr "points"
 
-#: app/templates/admin/edit_quiz.html:139
+#: app/templates/admin/edit_quiz.html:199
 msgid "No questions yet"
 msgstr "No questions yet"
 
-#: app/templates/admin/edit_quiz.html:140
-msgid "Add your first question to get started!"
-msgstr "Add your first question to get started!"
+#: app/templates/admin/edit_quiz.html:200
+msgid "Add your first question or generate them automatically."
+msgstr "Add your first question or generate them automatically."
+
+#: app/templates/auth/login.html:2 app/templates/auth/login.html:5
+msgid "Sign In"
+msgstr "Sign In"
 
 #: app/templates/auth/login.html:6
 msgid "Welcome back! Log in to continue."
@@ -1027,299 +1200,393 @@ msgstr "Already have an account?"
 msgid "Sign in"
 msgstr "Sign in"
 
-#: app/templates/quiz/create_team.html:8
-#, fuzzy
+#: app/templates/quiz/create_team.html:3 app/templates/quiz/create_team.html:10 app/templates/quiz/event_detail.html:242
 msgid "Register a Team"
-msgstr "Register here"
+msgstr "Register a Team"
 
-#: app/templates/quiz/create_team.html:16
-msgid ""
-"As the team creator, you will become the Team Captain. Only you will be "
-"able to invite other players using a unique invite link."
-msgstr ""
+#: app/templates/quiz/create_team.html:19 app/templates/quiz/quiz.html:14
+#, python-format
+msgid "max %(size)s players"
+msgstr "max %(size)s players"
 
 #: app/templates/quiz/create_team.html:22
-msgid "e.g. Brainiacs"
+msgid ""
+"As the team creator, you will become the Team Captain. Only you will be able to invite other players using a unique "
+"invite link."
 msgstr ""
+"As the team creator, you will become the Team Captain. Only you will be able to invite other players using a unique "
+"invite link."
 
-#: app/templates/quiz/event_detail.html:19 app/templates/quiz/results.html:58
+#: app/templates/quiz/create_team.html:29
+msgid "e.g. Brainiacs"
+msgstr "e.g. Brainiacs"
+
+#: app/templates/quiz/create_team.html:37
+#, python-format
+msgid "The quiz allows at most %(size)s players per team."
+msgstr "The quiz allows at most %(size)s players per team."
+
+#: app/templates/quiz/event_detail.html:19 app/templates/quiz/results.html:60
 msgid "Event Details"
 msgstr "Event Details"
 
+#: app/templates/quiz/event_detail.html:29
+msgid "Start Time"
+msgstr "Start Time"
+
+#: app/templates/quiz/event_detail.html:33
+msgid "End Time"
+msgstr "End Time"
+
 #: app/templates/quiz/event_detail.html:48
+msgid "max"
+msgstr "max"
+
+#: app/templates/quiz/event_detail.html:51
+msgid "min"
+msgstr "min"
+
+#: app/templates/quiz/event_detail.html:64
 msgid "Team Leaderboard"
-msgstr ""
+msgstr "Team Leaderboard"
 
-#: app/templates/quiz/event_detail.html:62
+#: app/templates/quiz/event_detail.html:78
 msgid "Captain"
-msgstr ""
+msgstr "Captain"
 
-#: app/templates/quiz/event_detail.html:67
-#: app/templates/quiz/event_detail.html:96
-#, fuzzy
+#: app/templates/quiz/event_detail.html:83 app/templates/quiz/event_detail.html:112
 msgid "pts"
-msgstr "points"
+msgstr "pts"
 
-#: app/templates/quiz/event_detail.html:72
-#, fuzzy
+#: app/templates/quiz/event_detail.html:88
 msgid "No teams registered yet."
-msgstr "No teams created yet."
+msgstr "No teams registered yet."
 
-#: app/templates/quiz/event_detail.html:84
+#: app/templates/quiz/event_detail.html:100
 msgid "Your Team & Participation"
-msgstr ""
+msgstr "Your Team & Participation"
 
-#: app/templates/quiz/event_detail.html:92 app/templates/quiz/quiz.html:15
-#: app/templates/quiz/results.html:26
-msgid "Team"
-msgstr "Team"
-
-#: app/templates/quiz/event_detail.html:103
-#, fuzzy
+#: app/templates/quiz/event_detail.html:119
 msgid "Team Members"
-msgstr "members"
+msgstr "Team Members"
 
-#: app/templates/quiz/event_detail.html:110
+#: app/templates/quiz/event_detail.html:126
 msgid "Team Captain"
-msgstr ""
+msgstr "Team Captain"
 
-#: app/templates/quiz/event_detail.html:116
+#: app/templates/quiz/event_detail.html:132
 msgid "You"
-msgstr ""
+msgstr "You"
 
-#: app/templates/quiz/event_detail.html:123
-#, fuzzy
+#: app/templates/quiz/event_detail.html:138
 msgid "Remove member"
-msgstr "Remember Me"
+msgstr "Remove member"
 
-#: app/templates/quiz/event_detail.html:125
+#: app/templates/quiz/event_detail.html:140
 msgid "Remove"
-msgstr ""
+msgstr "Remove"
 
-#: app/templates/quiz/event_detail.html:139
+#: app/templates/quiz/event_detail.html:154
 msgid "Team Invite Link"
-msgstr ""
+msgstr "Team Invite Link"
 
-#: app/templates/quiz/event_detail.html:142
-msgid ""
-"Share this link with your teammates. Only you as captain can invite new "
-"members."
-msgstr ""
+#: app/templates/quiz/event_detail.html:157
+msgid "Share this link with your teammates. Only you as captain can invite new members."
+msgstr "Share this link with your teammates. Only you as captain can invite new members."
 
-#: app/templates/quiz/event_detail.html:148
+#: app/templates/quiz/event_detail.html:163
 msgid "Copy"
-msgstr ""
+msgstr "Copy"
 
-#: app/templates/quiz/event_detail.html:153
+#: app/templates/quiz/event_detail.html:168
 msgid "Regenerate invite link"
-msgstr ""
+msgstr "Regenerate invite link"
 
-#: app/templates/quiz/event_detail.html:165
-msgid "View Your Results"
-msgstr ""
+#: app/templates/quiz/event_detail.html:180 app/templates/quiz/event_detail.html:197
+msgid "View results"
+msgstr "View results"
 
-#: app/templates/quiz/event_detail.html:170
-#, fuzzy
-msgid "Start / Continue Quiz"
-msgstr "Start Quiz"
+#: app/templates/quiz/event_detail.html:184
+#, python-format
+msgid "Your team is too large for this quiz (max %(size)s)."
+msgstr "Your team is too large for this quiz (max %(size)s)."
 
-#: app/templates/quiz/event_detail.html:174
-#, fuzzy
-msgid "View Results"
-msgstr "View Event"
+#: app/templates/quiz/event_detail.html:188
+msgid "Continue quiz"
+msgstr "Continue quiz"
 
-#: app/templates/quiz/event_detail.html:180
+#: app/templates/quiz/event_detail.html:193
+msgid "Register for quiz"
+msgstr "Register for quiz"
+
+#: app/templates/quiz/event_detail.html:205
 msgid "Leave Team"
 msgstr "Leave Team"
 
-#: app/templates/quiz/event_detail.html:190
-#, python-format
-msgid ""
-"You are already in a team (%(team)s) for another event. You can only "
-"belong to one team at a time."
-msgstr ""
-
-#: app/templates/quiz/event_detail.html:192
-#, fuzzy
-msgid "Leave current team"
-msgstr "Leave Team"
-
-#: app/templates/quiz/event_detail.html:198
-msgid "Ready to play?"
-msgstr ""
-
-#: app/templates/quiz/event_detail.html:200
-msgid ""
-"You can register a new team and invite your friends as team captain, or "
-"use an invite link sent by your team captain."
-msgstr ""
-
-#: app/templates/quiz/event_detail.html:205
-msgid "Register a Team (Be Captain)"
-msgstr ""
-
-#: app/templates/quiz/event_detail.html:208
-msgid "Event is closed for new team registrations."
-msgstr ""
-
 #: app/templates/quiz/event_detail.html:214
-msgid "Please log in or register to participate in this quiz event."
-msgstr ""
+#, python-format
+msgid "You are already in a team (%(team)s) for another event. You can only belong to one team at a time."
+msgstr "You are already in a team (%(team)s) for another event. You can only belong to one team at a time."
+
+#: app/templates/quiz/event_detail.html:216
+msgid "Leave current team"
+msgstr "Leave current team"
+
+#: app/templates/quiz/event_detail.html:222
+msgid "Ready to play?"
+msgstr "Ready to play?"
 
 #: app/templates/quiz/event_detail.html:224
+msgid "Register for any quiz below. Team quizzes need a team; individual quizzes can be started alone."
+msgstr "Register for any quiz below. Team quizzes need a team; individual quizzes can be started alone."
+
+#: app/templates/quiz/event_detail.html:232
+msgid "Event is closed for new registrations."
+msgstr "Event is closed for new registrations."
+
+#: app/templates/quiz/event_detail.html:235
+msgid "Register individually"
+msgstr "Register individually"
+
+#: app/templates/quiz/event_detail.html:249
+msgid "Please log in or register to participate in this quiz event."
+msgstr "Please log in or register to participate in this quiz event."
+
+#: app/templates/quiz/event_detail.html:259
 msgid "How team membership works"
-msgstr ""
+msgstr "How team membership works"
 
-#: app/templates/quiz/event_detail.html:226
+#: app/templates/quiz/event_detail.html:261
 msgid "Each player can belong to only one team at a time."
-msgstr ""
+msgstr "Each player can belong to only one team at a time."
 
-#: app/templates/quiz/event_detail.html:227
+#: app/templates/quiz/event_detail.html:262
 msgid "Anyone can create a team and become Team Captain."
-msgstr ""
+msgstr "Anyone can create a team and become Team Captain."
 
-#: app/templates/quiz/event_detail.html:228
+#: app/templates/quiz/event_detail.html:263
 msgid "Only the captain can invite teammates via private invite link."
-msgstr ""
+msgstr "Only the captain can invite teammates via private invite link."
 
-#: app/templates/quiz/event_detail.html:229
-msgid "Captains can manage and remove members if needed."
-msgstr ""
+#: app/templates/quiz/event_detail.html:264
+msgid "When a team starts the quiz, every member joins the same session and the writing rights can be passed around."
+msgstr "When a team starts the quiz, every member joins the same session and the writing rights can be passed around."
 
-#: app/templates/quiz/event_detail.html:248
+#: app/templates/quiz/event_detail.html:283
 msgid "Copied!"
-msgstr ""
+msgstr "Copied!"
 
-#: app/templates/quiz/quiz.html:28
-msgid "Group 1 of 1"
-msgstr ""
+#: app/templates/quiz/quiz.html:12
+msgid "Individual quiz"
+msgstr "Individual quiz"
 
-#: app/templates/quiz/quiz.html:31 app/templates/quiz/quiz.html:72
-#: app/templates/quiz/results.html:89
-#, fuzzy
+#: app/templates/quiz/quiz.html:14
+msgid "Team quiz"
+msgstr "Team quiz"
+
+#: app/templates/quiz/quiz.html:22
+msgid "Time left"
+msgstr "Time left"
+
+#: app/templates/quiz/quiz.html:44
+msgid "Writing rights"
+msgstr "Writing rights"
+
+#: app/templates/quiz/quiz.html:55
+msgid "Pass writing rights"
+msgstr "Pass writing rights"
+
+#: app/templates/quiz/quiz.html:59
+msgid ""
+"Another team member is writing right now. You can follow the quiz live, and the writer can pass the writing rights to"
+" you."
+msgstr ""
+"Another team member is writing right now. You can follow the quiz live, and the writer can pass the writing rights to"
+" you."
+
+#: app/templates/quiz/quiz.html:67
+msgid "Block 1 of 1"
+msgstr "Block 1 of 1"
+
+#: app/templates/quiz/quiz.html:70 app/templates/quiz/quiz.html:146 app/templates/quiz/results.html:121
 msgid "answered"
-msgstr "Your Answer"
+msgstr "answered"
 
-#: app/templates/quiz/quiz.html:42
+#: app/templates/quiz/quiz.html:81
 msgid "Loading quiz questions..."
-msgstr ""
+msgstr "Loading quiz questions..."
 
-#: app/templates/quiz/quiz.html:50
-msgid "Previous Group"
-msgstr ""
+#: app/templates/quiz/quiz.html:88 app/templates/quiz/quiz.html:170
+msgid "Break"
+msgstr "Break"
 
-#: app/templates/quiz/quiz.html:54
-msgid "Next Group"
-msgstr ""
+#: app/templates/quiz/quiz.html:89
+msgid "Take a short break. The next block starts only when you are ready."
+msgstr "Take a short break. The next block starts only when you are ready."
 
-#: app/templates/quiz/quiz.html:57
+#: app/templates/quiz/quiz.html:90
+msgid "Continue to next block"
+msgstr "Continue to next block"
+
+#: app/templates/quiz/quiz.html:96
+msgid "Previous Block"
+msgstr "Previous Block"
+
+#: app/templates/quiz/quiz.html:100
+msgid "Next Block"
+msgstr "Next Block"
+
+#: app/templates/quiz/quiz.html:103
 msgid "Finish Quiz & See Results"
-msgstr ""
+msgstr "Finish Quiz & See Results"
 
-#: app/templates/quiz/quiz.html:70
-msgid "Group"
-msgstr ""
+#: app/templates/quiz/quiz.html:111 app/templates/quiz/results.html:72
+msgid "Submit a complaint"
+msgstr "Submit a complaint"
 
-#: app/templates/quiz/quiz.html:71
+#: app/templates/quiz/quiz.html:123 app/templates/quiz/results.html:84
+msgid "Required for Other"
+msgstr "Required for Other"
+
+#: app/templates/quiz/quiz.html:126 app/templates/quiz/results.html:87
+msgid "Submit Complaint"
+msgstr "Submit Complaint"
+
+#: app/templates/quiz/quiz.html:144
+msgid "Block"
+msgstr "Block"
+
+#: app/templates/quiz/quiz.html:145
 msgid "of"
-msgstr ""
+msgstr "of"
 
-#: app/templates/quiz/quiz.html:77 app/templates/quiz/results.html:102
+#: app/templates/quiz/quiz.html:151 app/templates/quiz/results.html:134
 msgid "Under Review"
 msgstr "Under Review"
 
-#: app/templates/quiz/quiz.html:78 app/templates/quiz/results.html:104
+#: app/templates/quiz/quiz.html:152 app/templates/quiz/results.html:136
 msgid "Correct"
 msgstr "Correct"
 
-#: app/templates/quiz/quiz.html:79 app/templates/quiz/results.html:106
+#: app/templates/quiz/quiz.html:153 app/templates/quiz/results.html:138
 msgid "Incorrect"
 msgstr "Incorrect"
 
-#: app/templates/quiz/quiz.html:80 app/templates/quiz/results.html:122
+#: app/templates/quiz/quiz.html:154 app/templates/quiz/results.html:154
 msgid "Your Answer"
 msgstr "Your Answer"
 
-#: app/templates/quiz/quiz.html:81
+#: app/templates/quiz/quiz.html:155
 msgid "Enter your answer here..."
 msgstr "Enter your answer here..."
 
-#: app/templates/quiz/quiz.html:82
+#: app/templates/quiz/quiz.html:156
 msgid "This answer will be reviewed manually."
 msgstr "This answer will be reviewed manually."
 
-#: app/templates/quiz/quiz.html:83
+#: app/templates/quiz/quiz.html:157
 msgid "Select all correct answers"
 msgstr "Select all correct answers"
 
-#: app/templates/quiz/quiz.html:84
+#: app/templates/quiz/quiz.html:158
 msgid "Submit Answer"
 msgstr "Submit Answer"
 
-#: app/templates/quiz/quiz.html:85
+#: app/templates/quiz/quiz.html:159
 msgid "Submitting..."
-msgstr ""
+msgstr "Submitting..."
 
-#: app/templates/quiz/quiz.html:87
-msgid "Returning to this group is disabled."
-msgstr ""
+#: app/templates/quiz/quiz.html:160
+msgid "Saved"
+msgstr "Saved"
 
-#: app/templates/quiz/quiz.html:88
-msgid ""
-"Are you sure you want to finish the quiz? You will not be able to modify "
-"your answers afterwards."
-msgstr ""
+#: app/templates/quiz/quiz.html:161
+msgid "Saving..."
+msgstr "Saving..."
+
+#: app/templates/quiz/quiz.html:163
+msgid "Returning to this block is disabled."
+msgstr "Returning to this block is disabled."
+
+#: app/templates/quiz/quiz.html:164
+msgid "Are you sure you want to finish the quiz? You will not be able to modify your answers afterwards."
+msgstr "Are you sure you want to finish the quiz? You will not be able to modify your answers afterwards."
+
+#: app/templates/quiz/quiz.html:165
+msgid "Time is up! Your answers have been saved."
+msgstr "Time is up! Your answers have been saved."
+
+#: app/templates/quiz/quiz.html:166 app/templates/quiz/results.html:186
+msgid "Complaint"
+msgstr "Complaint"
+
+#: app/templates/quiz/quiz.html:167 app/templates/quiz/results.html:227
+msgid "Complaint submitted"
+msgstr "Complaint submitted"
+
+#: app/templates/quiz/quiz.html:168
+msgid "Could not submit complaint"
+msgstr "Could not submit complaint"
+
+#: app/templates/quiz/quiz.html:171
+msgid "Read only"
+msgstr "Read only"
 
 #: app/templates/quiz/results.html:2
-#, fuzzy
 msgid "Quiz Results"
-msgstr "Quizzes"
+msgstr "Quiz Results"
 
 #: app/templates/quiz/results.html:8
 msgid "Quiz Completed!"
-msgstr ""
+msgstr "Quiz Completed!"
 
 #: app/templates/quiz/results.html:17
 msgid "Loading your results..."
-msgstr ""
+msgstr "Loading your results..."
+
+#: app/templates/quiz/results.html:26
+msgid "Player"
+msgstr "Player"
 
 #: app/templates/quiz/results.html:32
-#, fuzzy
 msgid "Your Score"
-msgstr "Your Answer"
+msgstr "Your Score"
 
-#: app/templates/quiz/results.html:39
+#: app/templates/quiz/results.html:40
 msgid "Team Total Score"
-msgstr ""
+msgstr "Team Total Score"
 
-#: app/templates/quiz/results.html:48
-#, fuzzy
+#: app/templates/quiz/results.html:50
 msgid "Question Breakdown"
-msgstr "Question Type"
+msgstr "Question Breakdown"
 
-#: app/templates/quiz/results.html:61
-#, fuzzy
+#: app/templates/quiz/results.html:63
 msgid "Home / Events"
-msgstr "Events"
+msgstr "Home / Events"
 
-#: app/templates/quiz/results.html:84
-#, fuzzy
+#: app/templates/quiz/results.html:116
 msgid "correct"
-msgstr "Correct"
+msgstr "correct"
 
-#: app/templates/quiz/results.html:100
-#, fuzzy
+#: app/templates/quiz/results.html:132
 msgid "Not Answered"
-msgstr "Your Answer"
+msgstr "Not Answered"
 
-#: app/templates/quiz/results.html:137
-#, fuzzy
+#: app/templates/quiz/results.html:169
 msgid "Correct Answer"
-msgstr "Your Answer"
+msgstr "Correct Answer"
 
-#: app/templates/quiz/results.html:149
+#: app/templates/quiz/results.html:177
+msgid "Complaint accepted"
+msgstr "Complaint accepted"
+
+#: app/templates/quiz/results.html:178
+msgid "Complaint pending"
+msgstr "Complaint pending"
+
+#: app/templates/quiz/results.html:204
 msgid "Error loading results. Please try again."
-msgstr ""
+msgstr "Error loading results. Please try again."
 
 #~ msgid "Joined team successfully"
 #~ msgstr "Joined team successfully"
@@ -1352,5 +1619,161 @@ msgstr ""
 #~ msgstr "(No answer submitted)"
 
 #~ msgid "100% Mobile & Local"
+#~ msgstr ""
+
+#~ msgid "Please log in to access this page."
+#~ msgstr "Please log in to access this page."
+
+#~ msgid "Description"
+#~ msgstr "Description"
+
+#~ msgid "Instant feedback on answers"
+#~ msgstr ""
+
+#~ msgid "Show score at quiz end"
+#~ msgstr "Create Quiz"
+
+#~ msgid "Show correct answers at quiz end"
+#~ msgstr ""
+
+#~ msgid "Save Quiz"
+#~ msgstr "Start Quiz"
+
+#~ msgid "Group Name"
+#~ msgstr ""
+
+#~ msgid "Allow returning to previous group"
+#~ msgstr ""
+
+#~ msgid "Save Group"
+#~ msgstr ""
+
+#~ msgid "Question Group / Page"
+#~ msgstr "Question Type"
+
+#~ msgid "Question Type"
+#~ msgstr "Question Type"
+
+#~ msgid "Multiple Choice"
+#~ msgstr "Multiple Choice"
+
+#~ msgid "Correct Answer (a,b,c,d or comma-separated)"
+#~ msgstr "Correct Answer (a,b,c,d or comma-separated)"
+
+#~ msgid "Correct Answers (one per line for free-text)"
+#~ msgstr "Correct Answers (one per line for free-text)"
+
+#~ msgid "Points"
+#~ msgstr "Points"
+
+#~ msgid "Requires Manual Review (for free-text)"
+#~ msgstr "Requires Manual Review (for free-text)"
+
+#~ msgid "Event Name"
+#~ msgstr "Event Name"
+
+#~ msgid "Team Name"
+#~ msgstr "Team Name"
+
+#~ msgid "Max Team Size"
+#~ msgstr "Max Team Size"
+
+#~ msgid "Question group added successfully"
+#~ msgstr "Question added successfully"
+
+#~ msgid "Question group updated successfully"
+#~ msgstr "Question updated successfully"
+
+#~ msgid "Question group deleted"
+#~ msgstr "Question deleted"
+
+#~ msgid "-- No Group (Default) --"
+#~ msgstr ""
+
+#~ msgid "Password"
+#~ msgstr "Password"
+
+#~ msgid "Remember Me"
+#~ msgstr "Remember Me"
+
+#~ msgid "Repeat Password"
+#~ msgstr "Repeat Password"
+
+#~ msgid "Please use a different username."
+#~ msgstr "Please use a different username."
+
+#~ msgid "Please use a different email address."
+#~ msgstr "Please use a different email address."
+
+#~ msgid "Register Team"
+#~ msgstr "Register here"
+
+#~ msgid "Add Question Group"
+#~ msgstr "Add Question to"
+
+#~ msgid "If enabled, users can go back to this group from subsequent groups."
+#~ msgstr ""
+
+#~ msgid "Enable manual review for free-text answers"
+#~ msgstr "Enable manual review for free-text answers"
+
+#~ msgid "Quiz Settings & Feedback"
+#~ msgstr ""
+
+#~ msgid "Display total earned points and percentage on the final quiz summary page."
+#~ msgstr ""
+
+#~ msgid "Display correct answers and comparison on the final quiz summary page."
+#~ msgstr ""
+
+#~ msgid "Edit Question Group"
+#~ msgstr "Edit Question"
+
+#~ msgid "Question Groups / Pages"
+#~ msgstr "Question Type"
+
+#~ msgid "Add Group"
+#~ msgstr ""
+
+#~ msgid "No groups created yet. All questions will appear on a single page by default."
+#~ msgstr ""
+
+#~ msgid "View Your Results"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "You can register a new team and invite your friends as"
+#~ " team captain, or use an invite link sent by your "
+#~ "team captain."
+#~ msgstr ""
+
+#~ msgid "Register a Team (Be Captain)"
+#~ msgstr ""
+
+#~ msgid "Event is closed for new team registrations."
+#~ msgstr ""
+
+#~ msgid "Captains can manage and remove members if needed."
+#~ msgstr ""
+
+#~ msgid "Group 1 of 1"
+#~ msgstr ""
+
+#~ msgid "Previous Group"
+#~ msgstr ""
+
+#~ msgid "Next Group"
+#~ msgstr ""
+
+#~ msgid "Group"
+#~ msgstr ""
+
+#~ msgid "Returning to this group is disabled."
+#~ msgstr ""
+
+#~ msgid "e.g. Group A / Section 1"
+#~ msgstr ""
+
+#~ msgid "Optional group instructions or description"
 #~ msgstr ""
 

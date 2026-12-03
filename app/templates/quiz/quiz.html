@@ -1,31 +1,70 @@
 {% extends "base.html" %}
-{% block title %}{{ event.name }} - {{ _('Quiz') }}{% endblock %}
+{% block title %}{{ event.name }} - {{ quiz.title }} - {{ _('Quiz') }}{% endblock %}
 {% block content %}
 <!-- Quiz App Container (loaded via API) -->
-<div id="quiz-app-container" data-event-id="{{ event.id }}" data-results-url="{{ url_for('quiz.quiz_results', event_id=event.id) }}">
+<div id="quiz-app-container" data-event-id="{{ event.id }}" data-quiz-id="{{ quiz.id }}" data-results-url="{{ url_for('quiz.quiz_results', event_id=event.id, quiz_id=quiz.id) }}">
     <!-- Header Summary Bar -->
-    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+    <div class="d-flex justify-content-between align-items-start mb-4 flex-wrap gap-3">
         <div>
             <h1 class="hero-title mb-1 text-start" style="font-size: 2rem;">{{ event.name }}</h1>
-            <p class="text-secondary mb-0 fs-5" id="quiz-title-display">{{ event.quiz.title }}</p>
+            <p class="text-secondary mb-0 fs-5" id="quiz-title-display">{{ quiz.title }}</p>
+            {% if quiz.team_mode == 'individual' %}
+                <span class="badge bg-info mt-2">{{ _('Individual quiz') }}</span>
+            {% else %}
+                <span class="badge bg-primary mt-2">{{ _('Team quiz') }} &bull; {{ _('max %(size)s players', size=quiz.team_size) }}</span>
+            {% endif %}
         </div>
-        <div class="p-3 rounded bg-black bg-opacity-25 border border-secondary border-opacity-25 text-end ms-auto">
-            <div class="d-flex align-items-center gap-2 mb-1 justify-content-end">
-                <img src="{{ url_for('static', filename='icons/users.svg') }}" alt="Users" width="18" height="18" class="icon-filter">
-                <span class="text-secondary">{{ _('Team') }}: <strong class="text-light" id="team-name-display">{{ current_user.team.name if current_user.team else '' }}</strong></span>
+        <div class="d-flex gap-2 ms-auto flex-wrap justify-content-end">
+            {% if quiz.time_limit_minutes %}
+            <div class="p-3 rounded bg-black bg-opacity-25 border border-warning border-opacity-50 text-center" id="quiz-timer-box">
+                <div class="d-flex align-items-center gap-2 justify-content-center mb-1">
+                    <img src="{{ url_for('static', filename='icons/clock.svg') }}" alt="Timer" width="18" height="18" class="icon-filter">
+                    <span class="text-secondary small">{{ _('Time left') }}</span>
+                </div>
+                <div class="score-display fs-3" id="quiz-timer">{{ '%02d:%02d'|format((remaining_seconds or 0) // 60, (remaining_seconds or 0) % 60) }}</div>
             </div>
-            <div class="d-flex align-items-center gap-2 justify-content-end">
-                <img src="{{ url_for('static', filename='icons/star.svg') }}" alt="Score" width="18" height="18">
-                <span class="text-secondary">{{ _('Score') }}: <span class="score-display fs-4" id="team-score-display">{{ current_user.team.score if current_user.team else 0 }}</span></span>
+            {% endif %}
+            <div class="p-3 rounded bg-black bg-opacity-25 border border-secondary border-opacity-25 text-end">
+                <div class="d-flex align-items-center gap-2 mb-1 justify-content-end">
+                    <img src="{{ url_for('static', filename='icons/users.svg') }}" alt="Users" width="18" height="18" class="icon-filter">
+                    <span class="text-secondary">{{ _('Team') }}: <strong class="text-light" id="team-name-display">{{ current_user.team.name if current_user.team else _('Individual') }}</strong></span>
+                </div>
+                <div class="d-flex align-items-center gap-2 justify-content-end">
+                    <img src="{{ url_for('static', filename='icons/star.svg') }}" alt="Score" width="18" height="18">
+                    <span class="text-secondary">{{ _('Score') }}: <span class="score-display fs-4" id="team-score-display">{{ current_user.team.score if current_user.team else 0 }}</span></span>
+                </div>
             </div>
         </div>
     </div>
+
+    {% if quiz.team_mode == 'team' %}
+    <div class="p-3 rounded bg-black bg-opacity-25 border border-secondary border-opacity-25 mb-3 d-flex justify-content-between align-items-center flex-wrap gap-2" id="writer-panel">
+        <div class="d-flex align-items-center gap-2 flex-wrap">
+            <img src="{{ url_for('static', filename='icons/crown.svg') }}" alt="Writer" width="18" height="18" class="icon-filter">
+            <span class="text-secondary">{{ _('Writing rights') }}:</span>
+            <strong class="text-light" id="active-writer-name">{{ quiz_session.active_writer.username if quiz_session and quiz_session.active_writer else current_user.username }}</strong>
+        </div>
+        <div class="d-flex gap-2 align-items-center flex-wrap" id="pass-writing-controls">
+            <select class="form-select form-select-sm" id="writer-select" style="min-width: 160px;">
+                {% if quiz_session and quiz_session.team %}
+                    {% for member in quiz_session.team.members %}
+                        <option value="{{ member.id }}" {% if quiz_session.active_writer_id == member.id %}selected{% endif %}>{{ member.username }}</option>
+                    {% endfor %}
+                {% endif %}
+            </select>
+            <button type="button" class="btn btn-sm btn-info" id="pass-writing-btn">{{ _('Pass writing rights') }}</button>
+        </div>
+    </div>
+    <div class="alert alert-info py-2 small" id="readonly-notice" style="display: none;">
+        {{ _('Another team member is writing right now. You can follow the quiz live, and the writer can pass the writing rights to you.') }}
+    </div>
+    {% endif %}
 
     <!-- Progress & Group Navigation Bar -->
     <div class="quiz-progress-container mb-4 p-3 rounded bg-black bg-opacity-25 border border-secondary border-opacity-25">
         <div class="d-flex justify-content-between align-items-center mb-2 small text-secondary fw-semibold flex-wrap gap-2">
             <div class="d-flex align-items-center gap-2">
-                <span id="group-step-indicator" class="badge bg-primary fs-6">{{ _('Group 1 of 1') }}</span>
+                <span id="group-step-indicator" class="badge bg-primary fs-6">{{ _('Block 1 of 1') }}</span>
                 <span id="group-name-indicator" class="text-light fw-bold"></span>
             </div>
             <span id="quiz-progress-text">0/0 {{ _('answered') }}</span>
@@ -44,19 +83,48 @@
         <div id="group-questions-list"></div>
     </div>
 
+    <!-- Break screen (feedback point 13) -->
+    <div id="break-overlay" class="text-center p-5 rounded bg-black bg-opacity-50 border border-info border-opacity-50 mb-4" style="display: none;">
+        <h3 class="text-light mb-2">{{ _('Break') }}</h3>
+        <p class="text-secondary mb-4">{{ _('Take a short break. The next block starts only when you are ready.') }}</p>
+        <button type="button" class="btn btn-primary px-4 py-2" id="btn-resume-quiz">{{ _('Continue to next block') }} &rarr;</button>
+    </div>
+
     <!-- Group Navigation Buttons -->
     <div class="d-flex justify-content-between align-items-center mt-4 mb-5 pt-3 border-top border-secondary border-opacity-25 flex-wrap gap-2" id="quiz-nav-controls" style="display: none !important;">
         <button type="button" class="btn btn-secondary px-4 py-2" id="btn-prev-group">
-            <span>&larr; {{ _('Previous Group') }}</span>
+            <span>&larr; {{ _('Previous Block') }}</span>
         </button>
         <div class="ms-auto d-flex gap-2">
             <button type="button" class="btn btn-primary px-4 py-2" id="btn-next-group">
-                <span>{{ _('Next Group') }} &rarr;</span>
+                <span>{{ _('Next Block') }} &rarr;</span>
             </button>
             <button type="button" class="btn btn-success px-4 py-2" id="btn-finish-quiz" style="display: none;">
                 <span>{{ _('Finish Quiz & See Results') }} &check;</span>
             </button>
         </div>
+    </div>
+</div>
+
+<!-- Complaint modal (feedback point 10) -->
+<div id="complaint-modal" class="p-3 p-sm-4 rounded bg-dark border border-warning border-opacity-50 mb-4" style="display: none;">
+    <h5 class="text-light mb-3">{{ _('Submit a complaint') }}</h5>
+    <div class="mb-3">
+        <label class="form-label">{{ _('Reason') }}</label>
+        <select class="form-select" id="complaint-reason">
+            <option value="typo">{{ _('Typo / spelling mistake') }}</option>
+            <option value="own_language">{{ _('I wrote it in my own language') }}</option>
+            <option value="alternative_answer">{{ _('Another answer should also be accepted') }}</option>
+            <option value="other">{{ _('Other') }}</option>
+        </select>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">{{ _('Explanation') }}</label>
+        <textarea class="form-control" id="complaint-note" rows="2" placeholder="{{ _('Required for Other') }}"></textarea>
+    </div>
+    <div class="d-flex gap-2">
+        <button type="button" class="btn btn-warning" id="complaint-submit">{{ _('Submit Complaint') }}</button>
+        <button type="button" class="btn btn-secondary" id="complaint-cancel">{{ _('Cancel') }}</button>
     </div>
 </div>
 {% endblock %}
@@ -65,9 +133,15 @@
 <script>
 window.QUIZ_CONFIG = {
     eventId: parseInt("{{ event.id }}", 10),
-    resultsUrl: "{{ url_for('quiz.quiz_results', event_id=event.id) }}",
+    quizId: parseInt("{{ quiz.id }}", 10),
+    sessionId: {{ quiz_session.id if quiz_session else 'null' }},
+    teamMode: "{{ quiz.team_mode }}",
+    currentUserId: parseInt("{{ current_user.id }}", 10),
+    canWrite: {{ 'true' if can_write else 'false' }},
+    timerRemaining: {{ remaining_seconds if remaining_seconds is not none else 'null' }},
+    resultsUrl: "{{ url_for('quiz.quiz_results', event_id=event.id, quiz_id=quiz.id) }}",
     i18n: {
-        group: "{{ _('Group') }}",
+        group: "{{ _('Block') }}",
         of: "{{ _('of') }}",
         answered: "{{ _('answered') }}",
         question: "{{ _('Question') }}",
@@ -83,9 +157,18 @@ window.QUIZ_CONFIG = {
         selectAllCorrect: "{{ _('Select all correct answers') }}",
         submitAnswer: "{{ _('Submit Answer') }}",
         submitting: "{{ _('Submitting...') }}",
+        saved: "{{ _('Saved') }}",
+        saving: "{{ _('Saving...') }}",
         answerSaved: "{{ _('Answer saved!') }}",
-        prevDisabledNotice: "{{ _('Returning to this group is disabled.') }}",
-        confirmFinish: "{{ _('Are you sure you want to finish the quiz? You will not be able to modify your answers afterwards.') }}"
+        prevDisabledNotice: "{{ _('Returning to this block is disabled.') }}",
+        confirmFinish: "{{ _('Are you sure you want to finish the quiz? You will not be able to modify your answers afterwards.') }}",
+        timeUp: "{{ _('Time is up! Your answers have been saved.') }}",
+        complaint: "{{ _('Complaint') }}",
+        complaintSubmitted: "{{ _('Complaint submitted') }}",
+        complaintError: "{{ _('Could not submit complaint') }}",
+        onlyWriter: "{{ _('Only the member with writing rights can answer') }}",
+        breakTitle: "{{ _('Break') }}",
+        readonly: "{{ _('Read only') }}"
     }
 };
 </script>

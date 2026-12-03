@@ -33,13 +33,29 @@
                     <span class="text-secondary small d-block mb-1">{{ _('End Time') }}</span>
                     <span class="fs-5 text-light fw-semibold">{{ event.end_time.strftime('%Y-%m-%d %H:%M') }}</span>
                 </div>
-                <div class="mb-3 pb-2 border-bottom border-secondary border-opacity-25">
-                    <span class="text-secondary small d-block mb-1">{{ _('Quiz') }}</span>
-                    <span class="fs-5 text-light fw-semibold">{{ event.quiz.title }}</span>
-                </div>
+
                 <div class="mb-4">
-                    <span class="text-secondary small d-block mb-1">{{ _('Questions') }}</span>
-                    <span class="fs-5 text-light fw-semibold">{{ event.quiz.questions.count() }} {{ _('questions') }}</span>
+                    <span class="text-secondary small d-block mb-2">{{ _('Quizzes') }}</span>
+                    <div class="d-grid gap-2">
+                        {% for quiz in event.quiz_list %}
+                        <div class="p-2 rounded bg-black bg-opacity-25 border border-secondary border-opacity-25">
+                            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                                <strong class="text-light">{{ quiz.title }}</strong>
+                                <div class="d-flex gap-1 flex-wrap">
+                                    {% if quiz.team_mode == 'individual' %}
+                                        <span class="badge bg-info">{{ _('Individual') }}</span>
+                                    {% else %}
+                                        <span class="badge bg-primary">{{ _('Team') }} ({{ _('max') }} {{ quiz.team_size }})</span>
+                                    {% endif %}
+                                    {% if quiz.time_limit_minutes %}
+                                        <span class="badge bg-warning text-dark">{{ quiz.time_limit_minutes }} {{ _('min') }}</span>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            <small class="text-secondary">{{ quiz.questions.count() }} {{ _('questions') }}</small>
+                        </div>
+                        {% endfor %}
+                    </div>
                 </div>
 
                 <!-- Event Leaderboard -->
@@ -116,8 +132,7 @@
                                         <span class="badge bg-secondary" style="font-size: 0.7rem;">{{ _('You') }}</span>
                                     {% endif %}
                                 </div>
-                                
-                                <!-- Captain Action: Remove Member -->
+
                                 {% if current_user.id == user_team.captain_id and member.id != current_user.id %}
                                 <form action="{{ url_for('quiz.remove_member', team_id=user_team.id, user_id=member.id) }}" method="POST">
                                     <button type="submit" class="btn btn-outline-danger btn-sm p-1 px-2" title="{{ _('Remove member') }}" style="font-size: 0.75rem; display: flex; align-items: center; gap: 0.25rem;">
@@ -156,31 +171,40 @@
                     </div>
                     {% endif %}
 
-                    <!-- Action Buttons -->
-                    <div class="d-grid gap-2">
-                        {% if event.is_active %}
-                            {% if attempt and attempt.is_completed %}
-                                <a href="{{ url_for('quiz.quiz_results', event_id=event.id) }}" class="btn btn-success btn-lg" style="display: flex; align-items: center; justify-content: center; gap: 0.5rem;">
-                                    <img src="{{ url_for('static', filename='icons/check.svg') }}" width="20" height="20" class="icon-filter" alt="">
-                                    <span>{{ _('View Your Results') }}</span>
+                    <!-- Quiz actions -->
+                    <div class="d-grid gap-2 mb-3">
+                        {% for info in quiz_infos %}
+                        {% set quiz = info.quiz %}
+                        {% if info.completed %}
+                            <a href="{{ url_for('quiz.quiz_results', event_id=event.id, quiz_id=quiz.id) }}" class="btn btn-success">
+                                <span>{{ _('View results') }}: {{ quiz.title }}</span>
+                            </a>
+                        {% elif event.is_active %}
+                            {% if quiz.team_mode == 'team' and user_team.members|length > quiz.team_size %}
+                                <div class="alert alert-warning mb-0 py-2 small">{{ _('Your team is too large for this quiz (max %(size)s).', size=quiz.team_size) }}</div>
+                            {% elif info.registration %}
+                                <a href="{{ url_for('quiz.start_quiz', event_id=event.id, quiz_id=quiz.id) }}" class="btn btn-primary btn-lg">
+                                    <img src="{{ url_for('static', filename='icons/quiz.svg') }}" width="20" height="20" class="icon-filter" alt="">
+                                    <span>{{ _('Continue quiz') }}: {{ quiz.title }}</span>
                                 </a>
                             {% else %}
-                                <a href="{{ url_for('quiz.start_quiz', event_id=event.id) }}" class="btn btn-primary btn-lg" style="display: flex; align-items: center; justify-content: center; gap: 0.5rem;">
+                                <a href="{{ url_for('quiz.register', event_id=event.id, quiz_id=quiz.id) }}" class="btn btn-primary btn-lg">
                                     <img src="{{ url_for('static', filename='icons/quiz.svg') }}" width="20" height="20" class="icon-filter" alt="">
-                                    <span>{{ _('Start / Continue Quiz') }}</span>
+                                    <span>{{ _('Register for quiz') }}: {{ quiz.title }}</span>
                                 </a>
                             {% endif %}
                         {% else %}
-                            <a href="{{ url_for('quiz.quiz_results', event_id=event.id) }}" class="btn btn-outline btn-lg">{{ _('View Results') }}</a>
+                            <a href="{{ url_for('quiz.quiz_results', event_id=event.id, quiz_id=quiz.id) }}" class="btn btn-outline">{{ _('View results') }}: {{ quiz.title }}</a>
                         {% endif %}
-                        
-                        <form action="{{ url_for('quiz.leave_team', team_id=user_team.id) }}" method="POST">
-                            <button type="submit" class="btn btn-outline-danger w-100" style="display: flex; align-items: center; justify-content: center; gap: 0.5rem;">
-                                <img src="{{ url_for('static', filename='icons/log-out.svg') }}" width="16" height="16" class="icon-filter" alt="">
-                                <span>{{ _('Leave Team') }}</span>
-                            </button>
-                        </form>
+                        {% endfor %}
                     </div>
+
+                    <form action="{{ url_for('quiz.leave_team', team_id=user_team.id) }}" method="POST">
+                        <button type="submit" class="btn btn-outline-danger w-100" style="display: flex; align-items: center; justify-content: center; gap: 0.5rem;">
+                            <img src="{{ url_for('static', filename='icons/log-out.svg') }}" width="16" height="16" class="icon-filter" alt="">
+                            <span>{{ _('Leave Team') }}</span>
+                        </button>
+                    </form>
 
                 {% else %}
                     <!-- User not in a team for this event -->
@@ -197,18 +221,29 @@
                                 <img src="{{ url_for('static', filename='icons/crown.svg') }}" width="48" height="48" class="icon-filter mb-3" style="color: var(--primary);" alt="">
                                 <h5 class="text-light mb-2">{{ _('Ready to play?') }}</h5>
                                 <p class="text-secondary small mb-3">
-                                    {{ _('You can register a new team and invite your friends as team captain, or use an invite link sent by your team captain.') }}
+                                    {{ _('Register for any quiz below. Team quizzes need a team; individual quizzes can be started alone.') }}
                                 </p>
-                                {% if event.is_active %}
-                                    <a href="{{ url_for('quiz.create_team', event_id=event.id) }}" class="btn btn-primary btn-lg w-100 mb-2" style="display: flex; align-items: center; justify-content: center; gap: 0.5rem;">
-                                        <img src="{{ url_for('static', filename='icons/crown.svg') }}" width="20" height="20" class="icon-filter" alt="">
-                                        <span>{{ _('Register a Team (Be Captain)') }}</span>
-                                    </a>
-                                {% else %}
-                                    <p class="badge bg-secondary mb-0">{{ _('Event is closed for new team registrations.') }}</p>
-                                {% endif %}
                             </div>
                         {% endif %}
+
+                        <div class="d-grid gap-2 mb-4">
+                            {% for quiz in event.quiz_list %}
+                                {% if not event.is_active %}
+                                    <span class="badge bg-secondary">{{ _('Event is closed for new registrations.') }}</span>
+                                {% elif quiz.team_mode == 'individual' %}
+                                    <a href="{{ url_for('quiz.register', event_id=event.id, quiz_id=quiz.id) }}" class="btn btn-primary btn-lg">
+                                        <span>{{ _('Register individually') }}: {{ quiz.title }}</span>
+                                    </a>
+                                {% elif current_user.team_id and current_user.team.event_id != event.id %}
+                                    <span class="badge bg-secondary">{{ quiz.title }}</span>
+                                {% else %}
+                                    <a href="{{ url_for('quiz.create_team', event_id=event.id, quiz_id=quiz.id) }}" class="btn btn-primary btn-lg">
+                                        <img src="{{ url_for('static', filename='icons/crown.svg') }}" width="20" height="20" class="icon-filter" alt="">
+                                        <span>{{ _('Register a Team') }}: {{ quiz.title }}</span>
+                                    </a>
+                                {% endif %}
+                            {% endfor %}
+                        </div>
                     {% else %}
                         <div class="alert alert-info mb-4">
                             <span>{{ _('Please log in or register to participate in this quiz event.') }}</span>
@@ -226,7 +261,7 @@
                             <li>{{ _('Each player can belong to only one team at a time.') }}</li>
                             <li>{{ _('Anyone can create a team and become Team Captain.') }}</li>
                             <li>{{ _('Only the captain can invite teammates via private invite link.') }}</li>
-                            <li>{{ _('Captains can manage and remove members if needed.') }}</li>
+                            <li>{{ _('When a team starts the quiz, every member joins the same session and the writing rights can be passed around.') }}</li>
                         </ul>
                     </div>
                 {% endif %}

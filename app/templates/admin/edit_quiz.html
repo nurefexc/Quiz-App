@@ -4,6 +4,9 @@
 <div class="hero-section">
     <h1 class="hero-title">{{ _('Edit Quiz') }}: {{ quiz.title }}</h1>
     <p class="lead">{{ quiz.description or _('No description available.') }}</p>
+    {% if quiz.owner %}
+        <p class="text-secondary small mb-0">{{ _('Created by') }}: <strong>{{ quiz.owner.username }}</strong> &bull; {{ quiz.created_at.strftime('%Y-%m-%d %H:%M') if quiz.created_at else '' }}</p>
+    {% endif %}
 </div>
 
 <div class="row mb-4">
@@ -20,6 +23,47 @@
                     {{ form.description.label(class='form-label') }}
                     {{ form.description(class='form-control', rows=2) }}
                 </div>
+
+                <div class="p-3 rounded bg-black bg-opacity-25 border border-secondary border-opacity-25 mb-3">
+                    <h6 class="text-light mb-3 fw-semibold">{{ _('Participation & Timer') }}</h6>
+                    <div class="row g-3">
+                        <div class="col-12 col-md-4">
+                            {{ form.team_mode.label(class='form-label') }}
+                            {{ form.team_mode(class='form-select') }}
+                        </div>
+                        <div class="col-12 col-md-4">
+                            {{ form.team_size.label(class='form-label') }}
+                            {{ form.team_size(class='form-control', type='number', min='1', max='4') }}
+                            <small class="text-secondary">{{ _('Maximum 4 players.') }}</small>
+                        </div>
+                        <div class="col-12 col-md-4">
+                            {{ form.time_limit_minutes.label(class='form-label') }}
+                            {{ form.time_limit_minutes(class='form-control', type='number', min='1', max='1440', placeholder='-') }}
+                            <small class="text-secondary">{{ _('Leave empty for no timer.') }}</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-3 rounded bg-black bg-opacity-25 border border-secondary border-opacity-25 mb-3">
+                    <h6 class="text-light mb-3 fw-semibold">{{ _('Blocks & Questions') }}</h6>
+                    <div class="row g-3">
+                        <div class="col-12 col-md-4">
+                            {{ form.number_of_blocks.label(class='form-label') }}
+                            {{ form.number_of_blocks(class='form-control', type='number', min='0') }}
+                        </div>
+                        <div class="col-12 col-md-4">
+                            {{ form.questions_per_block.label(class='form-label') }}
+                            {{ form.questions_per_block(class='form-control', type='number', min='0') }}
+                        </div>
+                        <div class="col-12 col-md-4 d-flex align-items-end">
+                            <div class="form-check form-switch mb-2">
+                                {{ form.allow_breaks(class="form-check-input") }}
+                                <label class="form-check-label ms-2 text-light">{{ form.allow_breaks.label }}</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
                 <div class="p-3 rounded bg-black bg-opacity-25 border border-secondary border-opacity-25 mb-3">
                     <h6 class="text-light mb-3 fw-semibold">{{ _('Feedback & End Screen Options') }}</h6>
                     <div class="form-check form-switch mb-2">
@@ -30,12 +74,10 @@
                     <div class="form-check form-switch mb-2">
                         {{ form.show_score_at_end(class="form-check-input") }}
                         <label class="form-check-label ms-2 text-light">{{ form.show_score_at_end.label }}</label>
-                        <small class="text-secondary d-block">{{ _('Display total earned points and percentage on the final quiz summary page.') }}</small>
                     </div>
                     <div class="form-check form-switch">
                         {{ form.show_correct_answers_at_end(class="form-check-input") }}
                         <label class="form-check-label ms-2 text-light">{{ form.show_correct_answers_at_end.label }}</label>
-                        <small class="text-secondary d-block">{{ _('Display correct answers and comparison on the final quiz summary page.') }}</small>
                     </div>
                 </div>
                 <div>
@@ -47,8 +89,8 @@
     <div class="col-12 col-lg-4">
         <div class="card p-3 p-sm-4 mb-4">
             <div class="d-flex justify-content-between align-items-center mb-3">
-                <h5 class="text-light mb-0 fw-bold">{{ _('Question Groups / Pages') }}</h5>
-                <a href="{{ url_for('admin.add_group', quiz_id=quiz.id) }}" class="btn btn-sm btn-primary">+ {{ _('Add Group') }}</a>
+                <h5 class="text-light mb-0 fw-bold">{{ _('Blocks') }}</h5>
+                <a href="{{ url_for('admin.add_group', quiz_id=quiz.id) }}" class="btn btn-sm btn-primary">+ {{ _('Add Block') }}</a>
             </div>
             {% if groups %}
                 <div class="list-group list-group-flush gap-2">
@@ -58,7 +100,8 @@
                             <div>
                                 <strong class="text-light d-block">{{ group.name }}</strong>
                                 <small class="text-secondary">
-                                    {{ group.questions.count() }} {{ _('questions') }} &bull; 
+                                    {{ group.questions.count() }} {{ _('questions') }} &bull;
+                                    {% if group.break_after %}<span class="text-info">{{ _('Break after') }}</span> &bull;{% endif %}
                                     {% if group.allow_backtrack %}
                                         <span class="text-success">{{ _('Backtrack allowed') }}</span>
                                     {% else %}
@@ -77,8 +120,26 @@
                     {% endfor %}
                 </div>
             {% else %}
-                <p class="text-secondary small mb-0">{{ _('No groups created yet. All questions will appear on a single page by default.') }}</p>
+                <p class="text-secondary small mb-0">{{ _('No blocks created yet. All questions will appear on a single page by default.') }}</p>
             {% endif %}
+        </div>
+
+        <div class="card p-3 p-sm-4 mb-4">
+            <h5 class="text-light mb-2 fw-bold">{{ _('Generate Blocks & Questions') }}</h5>
+            <p class="text-secondary small">{{ _('The generator adds the missing blocks and blank, editable questions. Existing content is kept.') }}</p>
+            <form action="{{ url_for('admin.generate_quiz_structure', quiz_id=quiz.id) }}" method="POST">
+                <div class="row g-2">
+                    <div class="col-6">
+                        <label class="form-label small">{{ _('Blocks') }}</label>
+                        <input type="number" min="1" name="number_of_blocks" class="form-control" value="{{ quiz.number_of_blocks or groups|length or 1 }}">
+                    </div>
+                    <div class="col-6">
+                        <label class="form-label small">{{ _('Questions / block') }}</label>
+                        <input type="number" min="1" name="questions_per_block" class="form-control" value="{{ quiz.questions_per_block or 1 }}">
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-info w-100 mt-3">{{ _('Generate') }}</button>
+            </form>
         </div>
     </div>
 </div>
@@ -88,7 +149,7 @@
         <span>+ {{ _('Add Question') }}</span>
     </a>
     <a href="{{ url_for('admin.add_group', quiz_id=quiz.id) }}" class="btn btn-info">
-        <span>+ {{ _('Add Group') }}</span>
+        <span>+ {{ _('Add Block') }}</span>
     </a>
     <a href="{{ url_for('admin.dashboard') }}" class="btn btn-secondary">
         <span>&larr; {{ _('Back to Dashboard') }}</span>
@@ -106,12 +167,11 @@
                 {% for question in questions %}
                 <div class="list-group-item rounded question-item d-flex justify-content-between align-items-center flex-wrap gap-2" data-question-id="{{ question.id }}" draggable="true" style="cursor: grab;">
                     <div class="d-flex align-items-center gap-3 flex-grow-1">
-                        <div class="drag-handle text-secondary" style="cursor: grab; padding: 0.25rem;">
-                            ☰
-                        </div>
+                        <div class="drag-handle text-secondary" style="cursor: grab; padding: 0.25rem;">☰</div>
                         <div class="flex-grow-1">
                             <div class="d-flex align-items-center gap-2 mb-1 flex-wrap">
                                 <span class="badge bg-primary question-index-badge">#{{ loop.index }}</span>
+                                {% if question.group %}<span class="badge bg-dark">{{ question.group.name }}</span>{% endif %}
                                 <strong class="text-light">{{ question.question_text[:70] }}{% if question.question_text|length > 70 %}...{% endif %}</strong>
                                 {% if question.question_type == 'free_text' %}
                                     <span class="badge bg-info">{{ _('Free Text') }}</span>
@@ -137,7 +197,7 @@
     <div class="card text-center py-5">
         <div class="card-body">
             <h5 class="card-title text-light">{{ _('No questions yet') }}</h5>
-            <p class="card-text text-secondary mb-4">{{ _('Add your first question to get started!') }}</p>
+            <p class="card-text text-secondary mb-4">{{ _('Add your first question or generate them automatically.') }}</p>
             <a href="{{ url_for('admin.add_question', quiz_id=quiz.id) }}" class="btn btn-primary">{{ _('Add Question') }}</a>
         </div>
     </div>
@@ -151,7 +211,7 @@ document.addEventListener('DOMContentLoaded', function() {
     if (!questionsList) return;
 
     let draggedItem = null;
-    
+
     questionsList.addEventListener('dragstart', function(e) {
         const item = e.target.closest('.question-item');
         if (item) {
@@ -160,14 +220,14 @@ document.addEventListener('DOMContentLoaded', function() {
             e.dataTransfer.effectAllowed = 'move';
         }
     });
-    
-    questionsList.addEventListener('dragend', function(e) {
+
+    questionsList.addEventListener('dragend', function() {
         if (draggedItem) {
             draggedItem.style.opacity = '1';
             draggedItem = null;
         }
     });
-    
+
     questionsList.addEventListener('dragover', function(e) {
         e.preventDefault();
         if (!draggedItem) return;
@@ -178,35 +238,31 @@ document.addEventListener('DOMContentLoaded', function() {
             questionsList.insertBefore(draggedItem, afterElement);
         }
     });
-    
+
     questionsList.addEventListener('drop', function(e) {
         e.preventDefault();
         saveNewOrder();
     });
-    
+
     function getDragAfterElement(container, y) {
         const draggableElements = [...container.querySelectorAll('.question-item:not(.dragging)')];
-        
         return draggableElements.reduce((closest, child) => {
             const box = child.getBoundingClientRect();
             const offset = y - box.top - box.height / 2;
             if (offset < 0 && offset > closest.offset) {
                 return { offset: offset, element: child };
-            } else {
-                return closest;
             }
+            return closest;
         }, { offset: Number.NEGATIVE_INFINITY }).element;
     }
-    
+
     function saveNewOrder() {
         const items = [...document.querySelectorAll('.question-item')];
         const questionIds = items.map(item => parseInt(item.dataset.questionId)).filter(id => !isNaN(id));
-        
+
         fetch("{{ url_for('admin.reorder_questions', quiz_id=quiz.id) }}", {
             method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-            },
+            headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ question_ids: questionIds })
         })
         .then(response => response.json())
