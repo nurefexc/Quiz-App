@@ -37,6 +37,7 @@
                                 {{ form.time_limit_minutes.label(class='form-label') }}
                                 {{ form.time_limit_minutes(class='form-control', type='number', min='1', max='1440', placeholder='-') }}
                                 <small class="text-secondary">{{ _('Leave empty for no timer.') }}</small>
+                                <small class="text-secondary d-block">{{ _('The limit applies to the whole quiz, across all blocks.') }}</small>
                             </div>
                         </div>
                     </div>

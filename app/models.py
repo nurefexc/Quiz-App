@@ -137,7 +137,7 @@ class QuestionGroup(db.Model):
     name = db.Column(db.String(128), nullable=False)
     description = db.Column(db.Text, nullable=True)
     order = db.Column(db.Integer, default=0)
-    allow_backtrack = db.Column(db.Boolean, default=True)
+    allow_backtrack = db.Column(db.Boolean, default=False)
     # If enabled, the quiz shows a break screen after this block.
     break_after = db.Column(db.Boolean, default=False)
     questions = db.relationship('Question', backref='group', lazy='dynamic', order_by='Question.order')
@@ -156,6 +156,7 @@ class Question(db.Model):
     option_d = db.Column(db.String(256), nullable=True)
     correct_answer = db.Column(db.Text, nullable=True)  # Can be 'a', 'b', 'c', 'd', or comma-separated for multiple
     correct_answers = db.Column(db.Text, nullable=True)  # JSON/Newline array of correct answers for free-text
+    image_filename = db.Column(db.String(255), nullable=True)
     points = db.Column(db.Integer, default=1)
     order = db.Column(db.Integer, default=0)
     requires_review = db.Column(db.Boolean, default=False)  # Legacy flag, replaced by complaints

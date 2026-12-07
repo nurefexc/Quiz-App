@@ -48,6 +48,9 @@ def _ensure_schema():
         'question_group': {
             'break_after': f'BOOLEAN DEFAULT {boolean_false}',
         },
+        'question': {
+            'image_filename': 'VARCHAR(255)',
+        },
         'quiz_attempt': {
             'quiz_id': 'INTEGER',
             'session_id': 'INTEGER',
@@ -106,6 +109,8 @@ def _ensure_schema():
 def create_app(config_class=Config):
     app = Flask(__name__)
     app.config.from_object(config_class)
+    if app.config.get('MAX_CONTENT_LENGTH') is None:
+        app.config['MAX_CONTENT_LENGTH'] = 6 * 1024 * 1024
 
     os.makedirs(app.instance_path, exist_ok=True)
 

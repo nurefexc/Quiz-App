@@ -14,6 +14,58 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.18.0\n"
 
+#: app/admin/forms.py
+msgid "Question image (optional)"
+msgstr "Kérdés képe (opcionális)"
+
+msgid "Remove current image"
+msgstr "Jelenlegi kép eltávolítása"
+
+msgid "Please upload a valid PNG, JPEG, GIF, or WebP image smaller than 5 MB."
+msgstr "Érvényes, 5 MB-nál kisebb PNG, JPEG, GIF vagy WebP képet tölts fel."
+
+msgid "Invalid question order"
+msgstr "Érvénytelen kérdéssorrend."
+
+msgid "Invalid question block"
+msgstr "Érvénytelen kérdésblokk."
+
+msgid "Question order does not match this block"
+msgstr "A kérdéssorrend nem ehhez a blokkhoz tartozik."
+
+msgid "Select Block"
+msgstr "Blokk kiválasztása"
+
+msgid "No Block (Default)"
+msgstr "Nincs blokk (alapértelmezett)"
+
+msgid "Year"
+msgstr "Év"
+
+msgid "Month"
+msgstr "Hónap"
+
+msgid "Day"
+msgstr "Nap"
+
+msgid "Hour"
+msgstr "Óra"
+
+msgid "Minute"
+msgstr "Perc"
+
+msgid "Enter the year first; the cursor moves on after four digits."
+msgstr "Írd be először az évet; négy számjegy után a mező a hónapra ugrik."
+
+msgid "Optional. PNG, JPEG, GIF, or WebP; maximum 5 MB."
+msgstr "Opcionális. PNG, JPEG, GIF vagy WebP; legfeljebb 5 MB."
+
+msgid "The limit applies to the whole quiz, across all blocks."
+msgstr "Az időkorlát a teljes kvízre, az összes blokkra együtt vonatkozik."
+
+msgid "Only applies when participation mode is team."
+msgstr "Csak csapatos részvételi mód esetén érvényes."
+
 #: app/admin/routes.py:24
 msgid "Admin access required"
 msgstr "Adminisztrátori jogosultság szükséges."

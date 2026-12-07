@@ -148,6 +148,10 @@ document.addEventListener('DOMContentLoaded', function() {
                     </div>
                 `;
 
+                if (q.image_url) {
+                    html += `<img class="question-image" src="${escapeHtml(q.image_url)}" alt="${escapeHtml(q.question_text)}">`;
+                }
+
                 if (q.user_answer) {
                     html += `
                         <div class="small text-secondary mb-1">

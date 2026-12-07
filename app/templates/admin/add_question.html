@@ -9,7 +9,7 @@
     <div class="col-12 col-md-10 col-lg-8">
         <div class="card p-3 p-sm-4 mb-4">
             <div class="card-body">
-                <form method="POST">
+                <form method="POST" enctype="multipart/form-data">
                     {{ form.hidden_tag() }}
                     <div class="mb-3">
                         {{ form.group_id.label(class='form-label') }}
@@ -18,6 +18,11 @@
                     <div class="mb-3">
                         {{ form.question_text.label(class='form-label') }}
                         {{ form.question_text(class='form-control', rows=3, placeholder=_('Enter question text here...'), required=True) }}
+                    </div>
+                    <div class="mb-3">
+                        {{ form.question_image.label(class='form-label') }}
+                        {{ form.question_image(class='form-control', accept='image/png,image/jpeg,image/gif,image/webp') }}
+                        <small class="text-secondary d-block mt-1">{{ _('Optional. PNG, JPEG, GIF, or WebP; maximum 5 MB.') }}</small>
                     </div>
                     <div class="mb-3">
                         {{ form.question_type.label(class='form-label') }}
@@ -63,7 +68,7 @@
                     
                     <div class="d-flex gap-2 flex-wrap">
                         {{ form.submit(class='btn btn-primary btn-lg flex-grow-1') }}
-                        <a href="{{ url_for('admin.edit_quiz', quiz_id=quiz.id) }}" class="btn btn-secondary btn-lg">{{ _('Cancel') }}</a>
+                        <a href="{{ url_for('admin.edit_quiz', quiz_id=quiz.id, group_id=selected_group_id if selected_group_id is not none else 'none') }}" class="btn btn-secondary btn-lg">{{ _('Cancel') }}</a>
                     </div>
                 </form>
             </div>

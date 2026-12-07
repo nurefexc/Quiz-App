@@ -1,7 +1,9 @@
 from datetime import datetime
 from functools import wraps
+from pathlib import Path
+from uuid import uuid4
 
-from flask import render_template, redirect, url_for, flash, request
+from flask import current_app, render_template, redirect, url_for, flash, request
 from flask_login import login_required, current_user
 from flask_babel import _
 from sqlalchemy import or_
@@ -50,6 +52,36 @@ def _set_event_quizzes(event, quiz_ids):
 
 def _can_manage_quiz(quiz):
     return current_user.can_manage_admins or quiz.owner_id in (None, current_user.id)
+
+
+def _save_question_image(upload):
+    if not upload or not upload.filename:
+        return None
+
+    extension = Path(upload.filename).suffix.lower()
+    signatures = {
+        '.png': lambda data: data.startswith(b'\x89PNG\r\n\x1a\n'),
+        '.jpg': lambda data: data.startswith(b'\xff\xd8\xff'),
+        '.jpeg': lambda data: data.startswith(b'\xff\xd8\xff'),
+        '.gif': lambda data: data.startswith((b'GIF87a', b'GIF89a')),
+        '.webp': lambda data: data.startswith(b'RIFF') and data[8:12] == b'WEBP',
+    }
+    data = upload.stream.read(5 * 1024 * 1024 + 1)
+    if len(data) > 5 * 1024 * 1024 or extension not in signatures or not signatures[extension](data):
+        raise ValueError(_('Please upload a valid PNG, JPEG, GIF, or WebP image smaller than 5 MB.'))
+
+    filename = f'{uuid4().hex}{extension}'
+    folder = Path(current_app.static_folder) / 'uploads' / 'questions'
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / filename).write_bytes(data)
+    return filename
+
+
+def _delete_question_image(filename):
+    if not filename or Path(filename).name != filename:
+        return
+    image_path = Path(current_app.static_folder) / 'uploads' / 'questions' / filename
+    image_path.unlink(missing_ok=True)
 
 
 @bp.route('/dashboard')
@@ -128,9 +160,22 @@ def edit_quiz(quiz_id):
         flash(_('Quiz updated successfully'))
         return redirect(url_for('admin.edit_quiz', quiz_id=quiz.id))
 
-    questions = Question.query.filter_by(quiz_id=quiz_id).order_by(Question.order).all()
     groups = QuestionGroup.query.filter_by(quiz_id=quiz_id).order_by(QuestionGroup.order).all()
-    return render_template('admin/edit_quiz.html', quiz=quiz, questions=questions, groups=groups, form=form)
+    questions = Question.query.filter_by(quiz_id=quiz_id).order_by(Question.order).all()
+    requested_group_id = request.args.get('group_id')
+    group_ids = {group.id for group in groups}
+    if requested_group_id == 'none':
+        selected_group_id = None
+    elif requested_group_id is not None:
+        selected_group_id = request.args.get('group_id', type=int)
+        if selected_group_id not in group_ids:
+            selected_group_id = groups[0].id if groups else None
+    else:
+        selected_group_id = groups[0].id if groups else None
+    return render_template(
+        'admin/edit_quiz.html', quiz=quiz, questions=questions, groups=groups,
+        form=form, selected_group_id=selected_group_id
+    )
 
 
 @bp.route('/quiz/<int:quiz_id>/generate', methods=['POST'])
@@ -163,7 +208,7 @@ def generate_quiz_structure(quiz_id):
             quiz_id=quiz.id,
             name=_('Block %(number)s', number=index + 1),
             description='',
-            allow_backtrack=True,
+            allow_backtrack=False,
             break_after=quiz.allow_breaks and index < block_count - 1,
             order=index
         )
@@ -266,14 +311,27 @@ def add_question(quiz_id):
     form = QuestionForm()
     groups = QuestionGroup.query.filter_by(quiz_id=quiz_id).order_by(QuestionGroup.order).all()
     form.group_id.choices = [(0, _('-- No Block (Default) --'))] + [(g.id, g.name) for g in groups]
+    if request.method == 'GET':
+        requested_group_id = request.args.get('group_id', type=int)
+        if requested_group_id in {group.id for group in groups}:
+            form.group_id.data = requested_group_id
 
     if form.validate_on_submit():
         question_count = Question.query.filter_by(quiz_id=quiz_id).count()
         selected_group = form.group_id.data if form.group_id.data and form.group_id.data > 0 else None
+        try:
+            image_filename = _save_question_image(form.question_image.data)
+        except ValueError as exc:
+            flash(str(exc))
+            return render_template(
+                'admin/add_question.html', form=form, quiz=quiz,
+                selected_group_id=selected_group
+            )
         question = Question(
             quiz_id=quiz_id,
             group_id=selected_group,
             question_text=form.question_text.data,
+            image_filename=image_filename,
             question_type=form.question_type.data or 'free_text',
             option_a=form.option_a.data,
             option_b=form.option_b.data,
@@ -288,8 +346,15 @@ def add_question(quiz_id):
         db.session.add(question)
         db.session.commit()
         flash(_('Question added successfully'))
-        return redirect(url_for('admin.edit_quiz', quiz_id=quiz_id))
-    return render_template('admin/add_question.html', form=form, quiz=quiz)
+        return redirect(url_for(
+            'admin.edit_quiz', quiz_id=quiz_id,
+            group_id=selected_group if selected_group is not None else 'none'
+        ))
+    selected_group_id = form.group_id.data if form.group_id.data and form.group_id.data > 0 else None
+    return render_template(
+        'admin/add_question.html', form=form, quiz=quiz,
+        selected_group_id=selected_group_id
+    )
 
 
 @bp.route('/question/<int:question_id>/delete', methods=['POST'])
@@ -301,10 +366,16 @@ def delete_question(question_id):
     if not _can_manage_quiz(question.quiz):
         flash(_('You can only edit quizzes that you created'))
         return redirect(url_for('admin.dashboard'))
+    image_filename = question.image_filename
+    group_id = question.group_id
     db.session.delete(question)
     db.session.commit()
+    _delete_question_image(image_filename)
     flash(_('Question deleted'))
-    return redirect(url_for('admin.edit_quiz', quiz_id=quiz_id))
+    return redirect(url_for(
+        'admin.edit_quiz', quiz_id=quiz_id,
+        group_id=group_id if group_id is not None else 'none'
+    ))
 
 
 @bp.route('/question/<int:question_id>/edit', methods=['GET', 'POST'])
@@ -320,8 +391,19 @@ def edit_question(question_id):
     form.group_id.choices = [(0, _('-- No Block (Default) --'))] + [(g.id, g.name) for g in groups]
 
     if form.validate_on_submit():
+        old_image_filename = question.image_filename
+        try:
+            new_image_filename = _save_question_image(form.question_image.data)
+        except ValueError as exc:
+            flash(str(exc))
+            return render_template('admin/edit_question.html', form=form, question=question)
+
         question.group_id = form.group_id.data if form.group_id.data and form.group_id.data > 0 else None
         question.question_text = form.question_text.data
+        if new_image_filename:
+            question.image_filename = new_image_filename
+        elif form.remove_image.data:
+            question.image_filename = None
         question.question_type = form.question_type.data or 'free_text'
         question.option_a = form.option_a.data
         question.option_b = form.option_b.data
@@ -332,21 +414,26 @@ def edit_question(question_id):
         question.points = form.points.data if form.points.data is not None else 1
         question.requires_review = form.requires_review.data
         db.session.commit()
+        if old_image_filename != question.image_filename:
+            _delete_question_image(old_image_filename)
         flash(_('Question updated successfully'))
-        return redirect(url_for('admin.edit_quiz', quiz_id=question.quiz_id))
+        return redirect(url_for(
+            'admin.edit_quiz', quiz_id=question.quiz_id,
+            group_id=question.group_id if question.group_id is not None else 'none'
+        ))
 
-    # Pre-fill form with existing data
-    form.group_id.data = question.group_id or 0
-    form.question_text.data = question.question_text
-    form.question_type.data = question.question_type
-    form.option_a.data = question.option_a
-    form.option_b.data = question.option_b
-    form.option_c.data = question.option_c
-    form.option_d.data = question.option_d
-    form.correct_answer.data = question.correct_answer
-    form.correct_answers.data = question.correct_answers
-    form.points.data = question.points
-    form.requires_review.data = question.requires_review
+    if request.method == 'GET':
+        form.group_id.data = question.group_id or 0
+        form.question_text.data = question.question_text
+        form.question_type.data = question.question_type
+        form.option_a.data = question.option_a
+        form.option_b.data = question.option_b
+        form.option_c.data = question.option_c
+        form.option_d.data = question.option_d
+        form.correct_answer.data = question.correct_answer
+        form.correct_answers.data = question.correct_answers
+        form.points.data = question.points
+        form.requires_review.data = question.requires_review
 
     return render_template('admin/edit_question.html', form=form, question=question)
 
@@ -360,11 +447,25 @@ def reorder_questions(quiz_id):
         return {'error': _('You can only edit quizzes that you created')}, 403
     data = request.get_json() or {}
     question_ids = data.get('question_ids', [])
+    raw_group_id = data.get('group_id')
+    try:
+        group_id = None if raw_group_id in (None, 'none', '') else int(raw_group_id)
+        ordered_ids = [int(question_id) for question_id in question_ids]
+    except (TypeError, ValueError):
+        return {'error': _('Invalid question order')}, 400
 
-    for index, q_id in enumerate(question_ids):
-        question = db.session.get(Question, q_id)
-        if question and question.quiz_id == quiz_id:
-            question.order = index
+    if group_id is not None and not QuestionGroup.query.filter_by(
+        id=group_id, quiz_id=quiz_id
+    ).first():
+        return {'error': _('Invalid question block')}, 400
+
+    questions = Question.query.filter_by(quiz_id=quiz_id, group_id=group_id).all()
+    questions_by_id = {question.id: question for question in questions}
+    if len(ordered_ids) != len(questions_by_id) or set(ordered_ids) != set(questions_by_id):
+        return {'error': _('Question order does not match this block')}, 400
+
+    for index, question_id in enumerate(ordered_ids):
+        questions_by_id[question_id].order = index
 
     db.session.commit()
     return {'success': True}

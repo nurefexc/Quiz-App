@@ -1,6 +1,6 @@
 from datetime import datetime, timedelta
 
-from flask import jsonify, request
+from flask import jsonify, request, url_for
 from flask_login import current_user, login_required
 from flask_babel import _
 
@@ -138,6 +138,7 @@ def get_quiz_data(event_id):
             'id': q.id,
             'group_id': q.group_id,
             'question_text': q.question_text,
+            'image_url': url_for('static', filename=f'uploads/questions/{q.image_filename}') if q.image_filename else None,
             'question_type': q.question_type,
             'option_a': q.option_a,
             'option_b': q.option_b,
@@ -575,6 +576,7 @@ def get_quiz_results(event_id):
         q_item = {
             'id': q.id,
             'question_text': q.question_text,
+            'image_url': url_for('static', filename=f'uploads/questions/{q.image_filename}') if q.image_filename else None,
             'question_type': q.question_type,
             'group_id': q.group_id,
             'points': q.points,

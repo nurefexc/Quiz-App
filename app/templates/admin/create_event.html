@@ -21,14 +21,27 @@
                         {{ form.description(class='form-control', rows=3, placeholder=_('Enter event description')) }}
                     </div>
                     <div class="row g-3">
+                        {% for field, field_name in [(form.start_time, 'start_time'), (form.end_time, 'end_time')] %}
                         <div class="col-12 col-md-6 mb-3">
-                            {{ form.start_time.label(class='form-label') }}
-                            {{ form.start_time(class='form-control', type='datetime-local', required=True) }}
+                            {{ field.label(class='form-label', for=field_name ~ '_year') }}
+                            {{ field(type='hidden', id=field_name) }}
+                            <div class="d-grid gap-2" data-datetime-field="{{ field_name }}">
+                                <div class="input-group">
+                                    <input type="text" id="{{ field_name }}_year" inputmode="numeric" maxlength="4" pattern="[0-9]*" class="form-control datetime-part" data-part="year" placeholder="YYYY" aria-label="{{ _('Year') }}" required value="{{ field.data.strftime('%Y') if field.data else '' }}">
+                                    <span class="input-group-text">-</span>
+                                    <input type="text" inputmode="numeric" maxlength="2" pattern="[0-9]*" class="form-control datetime-part" data-part="month" placeholder="MM" aria-label="{{ _('Month') }}" required value="{{ field.data.strftime('%m') if field.data else '' }}">
+                                    <span class="input-group-text">-</span>
+                                    <input type="text" inputmode="numeric" maxlength="2" pattern="[0-9]*" class="form-control datetime-part" data-part="day" placeholder="DD" aria-label="{{ _('Day') }}" required value="{{ field.data.strftime('%d') if field.data else '' }}">
+                                </div>
+                                <div class="input-group">
+                                    <input type="text" inputmode="numeric" maxlength="2" pattern="[0-9]*" class="form-control datetime-part" data-part="hour" placeholder="HH" aria-label="{{ _('Hour') }}" required value="{{ field.data.strftime('%H') if field.data else '' }}">
+                                    <span class="input-group-text">:</span>
+                                    <input type="text" inputmode="numeric" maxlength="2" pattern="[0-9]*" class="form-control datetime-part" data-part="minute" placeholder="MM" aria-label="{{ _('Minute') }}" required value="{{ field.data.strftime('%M') if field.data else '' }}">
+                                </div>
+                            </div>
+                            <small class="text-secondary">{{ _('Enter the year first; the cursor moves on after four digits.') }}</small>
                         </div>
-                        <div class="col-12 col-md-6 mb-3">
-                            {{ form.end_time.label(class='form-label') }}
-                            {{ form.end_time(class='form-control', type='datetime-local', required=True) }}
-                        </div>
+                        {% endfor %}
                     </div>
 
                     <div class="mb-3">
@@ -87,21 +100,51 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-    // Feedback point 2: jump to the next field after a four-digit year.
-    document.querySelectorAll('input[type="datetime-local"], input[data-auto-year]').forEach(function(input) {
-        input.addEventListener('input', function() {
-            const value = input.value || '';
-            const yearMatch = value.match(/^(\d{4})-/);
-            if (yearMatch && input.dataset.yearDone !== '1') {
-                input.dataset.yearDone = '1';
-                const form = input.form;
-                if (!form) return;
-                const fields = Array.from(form.querySelectorAll('input:not([type="hidden"]), select, textarea'));
-                const next = fields[fields.indexOf(input) + 1];
-                if (next) next.focus();
-            }
-            if (!/^\d{4}-/.test(input.value || '')) input.dataset.yearDone = '0';
+    document.querySelectorAll('[data-datetime-field]').forEach(function(component) {
+        const hidden = document.getElementById(component.dataset.datetimeField);
+        const inputs = Array.from(component.querySelectorAll('.datetime-part'));
+        const maxLengths = { year: 4, month: 2, day: 2, hour: 2, minute: 2 };
+
+        function synchronize() {
+            const parts = {};
+            inputs.forEach(function(input) { parts[input.dataset.part] = input.value; });
+            const complete = inputs.every(function(input) {
+                return input.value.length === maxLengths[input.dataset.part];
+            });
+            const year = Number(parts.year);
+            const month = Number(parts.month);
+            const day = Number(parts.day);
+            const hour = Number(parts.hour);
+            const minute = Number(parts.minute);
+            const leapYear = year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0);
+            const daysInMonth = [31, leapYear ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][month - 1];
+            const valid = complete && year > 0 && month >= 1 && month <= 12 && day >= 1 && day <= daysInMonth && hour <= 23 && minute <= 59;
+            hidden.value = valid
+                ? parts.year + '-' + parts.month + '-' + parts.day + 'T' + parts.hour + ':' + parts.minute
+                : '';
+            return valid;
+        }
+
+        inputs.forEach(function(input, index) {
+            input.addEventListener('input', function() {
+                input.value = input.value.replace(/\D/g, '').slice(0, maxLengths[input.dataset.part]);
+                if (input.value.length === maxLengths[input.dataset.part] && inputs[index + 1]) {
+                    inputs[index + 1].focus();
+                }
+                synchronize();
+            });
         });
+
+        component.closest('form').addEventListener('submit', function(event) {
+            if (!synchronize()) {
+                event.preventDefault();
+                const firstIncomplete = inputs.find(function(input) {
+                    return input.value.length !== maxLengths[input.dataset.part];
+                });
+                (firstIncomplete || inputs[1]).focus();
+            }
+        });
+        synchronize();
     });
 });
 </script>

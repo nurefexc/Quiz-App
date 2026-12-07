@@ -4,9 +4,11 @@ These tests cover the newer event/quiz configuration, registration modes,
 continuous saving, team sessions, complaints, administrator hierarchy and the
 lightweight schema upgrader.
 """
+import base64
 import json
 import sqlite3
 from datetime import datetime, timedelta
+from io import BytesIO
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -236,6 +238,9 @@ def test_translation_catalogs_are_complete(language):
 
 def test_event_multi_quiz_create_edit_toggle_and_delete(client, app, data):
     login(client, 'csaba')
+    form_response = client.get('/admin/event/create')
+    assert 'data-datetime-field="start_time"' in form_response.text
+    assert 'data-part="year"' in form_response.text
     start = (datetime.now() + timedelta(days=3)).strftime('%Y-%m-%dT%H:%M')
     end = (datetime.now() + timedelta(days=4)).strftime('%Y-%m-%dT%H:%M')
     quiz_ids = [str(data.team_quiz_id), str(data.individual_quiz_id)]
@@ -337,6 +342,7 @@ def test_generate_blocks_and_editable_questions(client, app):
         questions = Question.query.filter_by(quiz_id=quiz_id).all()
         assert len(groups) == 3
         assert [group.break_after for group in groups] == [True, True, False]
+        assert all(not group.allow_backtrack for group in groups)
         assert len(questions) == 6
         assert all(question.question_type == 'free_text' for question in questions)
         assert all(question.points == 1 for question in questions)
@@ -386,6 +392,80 @@ def test_question_defaults_are_free_text_and_one_point(client, app, data):
     assert res.status_code == 200
     assert 'Default is 1 point.' in res.text
     assert 'free_text' in res.text
+
+
+def test_quiz_editor_filters_questions_by_block(client, app, data):
+    login(client, 'csaba')
+    response = client.get(f'/admin/quiz/{data.team_quiz_id}/edit')
+
+    assert response.status_code == 200
+    assert 'id="question-block-select"' in response.text
+    assert 'Team Block 1' in response.text
+    assert 'Team Block 2' in response.text
+
+
+def test_question_reordering_is_limited_to_selected_block(client, app, data):
+    login(client, 'csaba')
+    with app.app_context():
+        group_id = db.session.get(Question, data.team_q1_id).group_id
+
+    response = post_json(
+        client, f'/admin/quiz/{data.team_quiz_id}/reorder',
+        {'group_id': group_id, 'question_ids': [data.team_q2_id, data.team_q1_id]}
+    )
+    assert response.status_code == 200
+    response = post_json(
+        client, f'/admin/quiz/{data.team_quiz_id}/reorder',
+        {'group_id': group_id, 'question_ids': [data.team_q1_id, data.individual_q1_id]}
+    )
+    assert response.status_code == 400
+
+
+def test_optional_question_image_is_saved_and_served(client, app, data, tmp_path):
+    app.static_folder = str(tmp_path)
+    login(client, 'csaba')
+    png = base64.b64decode(
+        'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/l2sAAAAASUVORK5CYII='
+    )
+    response = client.post(
+        f'/admin/quiz/{data.individual_quiz_id}/question/add',
+        data={
+            'group_id': '0',
+            'question_text': 'Image-backed question',
+            'question_type': 'free_text',
+            'points': '1',
+            'question_image': (BytesIO(png), 'diagram.png'),
+        },
+        content_type='multipart/form-data',
+        follow_redirects=True
+    )
+
+    assert response.status_code == 200
+    with app.app_context():
+        question = Question.query.filter_by(
+            quiz_id=data.individual_quiz_id,
+            question_text='Image-backed question'
+        ).one()
+        image_filename = question.image_filename
+
+    assert image_filename.endswith('.png')
+    image_response = client.get(f'/static/uploads/questions/{image_filename}')
+    assert image_response.status_code == 200
+    assert image_response.data == png
+
+    logout(client)
+    login(client, 'player1')
+    quiz_response = client.get(
+        f'/api/events/{data.active_event_id}/quiz?quiz_id={data.individual_quiz_id}'
+    )
+    assert quiz_response.status_code == 200
+    question_data = next(
+        question
+        for group in quiz_response.get_json()['groups']
+        for question in group['questions']
+        if question['question_text'] == 'Image-backed question'
+    )
+    assert question_data['image_url'] == f'/static/uploads/questions/{image_filename}'
 
 
 def test_registration_modes_and_team_size_limit(client, app, data):
@@ -1171,6 +1251,9 @@ def test_schema_upgrader_adds_columns_and_backfills_legacy_data(tmp_path):
         }
         assert 'break_after' in {
             column['name'] for column in inspector.get_columns('question_group')
+        }
+        assert 'image_filename' in {
+            column['name'] for column in inspector.get_columns('question')
         }
         assert {'quiz_id', 'session_id', 'started_at'}.issubset({
             column['name'] for column in inspector.get_columns('quiz_attempt')

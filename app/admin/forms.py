@@ -1,7 +1,7 @@
 from flask_wtf import FlaskForm
 from wtforms import (
     StringField, TextAreaField, DateTimeLocalField, IntegerField, SelectField,
-    SelectMultipleField, SubmitField, BooleanField, PasswordField
+    SelectMultipleField, SubmitField, BooleanField, PasswordField, FileField
 )
 from wtforms.validators import DataRequired, Optional, NumberRange, Length, EqualTo, Email
 from flask_babel import lazy_gettext as _l
@@ -28,7 +28,7 @@ class QuizForm(FlaskForm):
 class QuestionGroupForm(FlaskForm):
     name = StringField(_l('Block Name'), validators=[DataRequired()])
     description = TextAreaField(_l('Description'), validators=[Optional()])
-    allow_backtrack = BooleanField(_l('Allow returning to previous block'), default=True)
+    allow_backtrack = BooleanField(_l('Allow returning to previous block'), default=False)
     break_after = BooleanField(_l('Show a break after this block'), default=False)
     submit = SubmitField(_l('Save Block'))
 
@@ -49,6 +49,8 @@ class QuestionForm(FlaskForm):
     correct_answers = TextAreaField(_l('Correct Answers (one per line for free-text)'), validators=[Optional()])
     points = IntegerField(_l('Points'), default=1, validators=[DataRequired(), NumberRange(min=0, max=1000)])
     requires_review = BooleanField(_l('Requires Manual Review (legacy)'), default=False)
+    question_image = FileField(_l('Question image (optional)'), validators=[Optional()])
+    remove_image = BooleanField(_l('Remove current image'), default=False)
     submit = SubmitField(_l('Save Question'))
 
 

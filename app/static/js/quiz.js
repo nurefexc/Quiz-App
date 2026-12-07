@@ -337,6 +337,9 @@
                     ${complaintBtn}
                 </div>
             `;
+            const image = q.image_url
+                ? `<img class="question-image" src="${escapeHtml(q.image_url)}" alt="${escapeHtml(q.question_text)}">`
+                : '';
 
             card.innerHTML = `
                 <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
@@ -349,6 +352,7 @@
                 </div>
                 <div class="card-body">
                     <p class="fs-5 mb-4 text-light fw-medium">${escapeHtml(q.question_text)}</p>
+                    ${image}
                     <div class="question-body-dynamic">${body}</div>
                 </div>
             `;

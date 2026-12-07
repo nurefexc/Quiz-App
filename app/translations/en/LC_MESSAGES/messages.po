@@ -14,6 +14,58 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.18.0\n"
 
+#: app/admin/forms.py
+msgid "Question image (optional)"
+msgstr "Question image (optional)"
+
+msgid "Remove current image"
+msgstr "Remove current image"
+
+msgid "Please upload a valid PNG, JPEG, GIF, or WebP image smaller than 5 MB."
+msgstr "Please upload a valid PNG, JPEG, GIF, or WebP image smaller than 5 MB."
+
+msgid "Invalid question order"
+msgstr "Invalid question order"
+
+msgid "Invalid question block"
+msgstr "Invalid question block"
+
+msgid "Question order does not match this block"
+msgstr "Question order does not match this block"
+
+msgid "Select Block"
+msgstr "Select Block"
+
+msgid "No Block (Default)"
+msgstr "No Block (Default)"
+
+msgid "Year"
+msgstr "Year"
+
+msgid "Month"
+msgstr "Month"
+
+msgid "Day"
+msgstr "Day"
+
+msgid "Hour"
+msgstr "Hour"
+
+msgid "Minute"
+msgstr "Minute"
+
+msgid "Enter the year first; the cursor moves on after four digits."
+msgstr "Enter the year first; the cursor moves on after four digits."
+
+msgid "Optional. PNG, JPEG, GIF, or WebP; maximum 5 MB."
+msgstr "Optional. PNG, JPEG, GIF, or WebP; maximum 5 MB."
+
+msgid "The limit applies to the whole quiz, across all blocks."
+msgstr "The limit applies to the whole quiz, across all blocks."
+
+msgid "Only applies when participation mode is team."
+msgstr "Only applies when participation mode is team."
+
 #: app/admin/routes.py:24
 msgid "Admin access required"
 msgstr "Admin access required"
